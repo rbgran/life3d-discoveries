@@ -1,0 +1,23 @@
+# 4-cell tetrahedron reusable c/5 eater
+# id: eater_4cell_tetrahedron
+# rule: S3-6/B6,8,11,12
+# object: 4 cells, bounding box 2 x 2 x 2
+# initial test configuration below: 16 cells (object + incoming ship), bounding box 16 x 4 x 5
+# format: one live cell per line as 'x y z' (integers, normalized so min x = min y = min z = 0)
+# parts: catalyst=4, incoming_ship=12 (see JSON for part membership)
+0 2 0
+0 2 1
+0 2 2
+0 2 3
+0 3 0
+0 3 1
+0 3 2
+0 3 3
+1 2 1
+1 2 2
+1 3 1
+1 3 2
+14 0 3
+14 1 4
+15 0 4
+15 1 3

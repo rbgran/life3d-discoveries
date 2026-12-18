@@ -1,0 +1,21 @@
+# P18 oscillator in S3-5/B6,10 (14 cells)
+# id: oscillator_p18_S3-5_B6-10
+# rule: S3-5/B6,10
+# cells: 14
+# bounding box: 6 x 3 x 6
+# period: 18
+# format: one live cell per line as 'x y z' (integers, normalized so min x = min y = min z = 0)
+0 0 4
+0 1 4
+0 1 5
+1 0 5
+1 1 3
+1 2 4
+2 0 3
+2 0 4
+2 1 4
+3 1 2
+4 0 1
+4 1 0
+4 1 1
+5 1 0

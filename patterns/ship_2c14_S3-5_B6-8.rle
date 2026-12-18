@@ -1,0 +1,6 @@
+3D version=1 size=13 pos=4,5,5
+# 2c/14 orthogonal spaceship in S3-5/B6,8 (uncatalogued)
+# id: ship_2c14_S3-5_B6-8
+# 20 cells; open in Golly: run Scripts/Lua/3D.lua, then open this file (Ctrl-O / Shift-O)
+x=5 y=2 z=3 rule=3D3,4,5/6,8
+2ob2o$2ob2o$/ob3o$ob3o$/2o$2o!

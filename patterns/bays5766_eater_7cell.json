@@ -1,0 +1,203 @@
+{
+ "id": "bays5766_eater_7cell",
+ "name": "7-cell reusable glider eater in Bays 5766 (S5-7/B6): a 2x2x2 cube minus one corner",
+ "rule": "S5-7/B6",
+ "neighborhood": "3D Moore, 26 neighbors, outer-totalistic",
+ "cell_count": 17,
+ "object_cell_count": 7,
+ "object_bounding_box": [
+  2,
+  2,
+  2
+ ],
+ "bounding_box": [
+  3,
+  6,
+  4
+ ],
+ "description": "7-cell reusable glider eater in Bays 5766 (S5-7/B6): a 2x2x2 cube minus one corner. First eater reported for this rule.",
+ "kind": "bays_eater",
+ "cells": [
+  [
+   0,
+   0,
+   0
+  ],
+  [
+   0,
+   0,
+   1
+  ],
+  [
+   0,
+   4,
+   3
+  ],
+  [
+   0,
+   5,
+   2
+  ],
+  [
+   0,
+   5,
+   3
+  ],
+  [
+   1,
+   1,
+   0
+  ],
+  [
+   1,
+   1,
+   1
+  ],
+  [
+   1,
+   2,
+   0
+  ],
+  [
+   1,
+   2,
+   1
+  ],
+  [
+   1,
+   4,
+   2
+  ],
+  [
+   1,
+   4,
+   3
+  ],
+  [
+   1,
+   5,
+   2
+  ],
+  [
+   1,
+   5,
+   3
+  ],
+  [
+   2,
+   0,
+   0
+  ],
+  [
+   2,
+   0,
+   1
+  ],
+  [
+   2,
+   1,
+   0
+  ],
+  [
+   2,
+   1,
+   1
+  ]
+ ],
+ "verification": {
+  "type": "bays_eater",
+  "shots": 12,
+  "shot_spacing": 6,
+  "parts": {
+   "catalyst": [
+    [
+     0,
+     4,
+     3
+    ],
+    [
+     0,
+     5,
+     2
+    ],
+    [
+     0,
+     5,
+     3
+    ],
+    [
+     1,
+     4,
+     2
+    ],
+    [
+     1,
+     4,
+     3
+    ],
+    [
+     1,
+     5,
+     2
+    ],
+    [
+     1,
+     5,
+     3
+    ]
+   ],
+   "incoming_ship": [
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     1
+    ],
+    [
+     1,
+     1,
+     0
+    ],
+    [
+     1,
+     1,
+     1
+    ],
+    [
+     1,
+     2,
+     0
+    ],
+    [
+     1,
+     2,
+     1
+    ],
+    [
+     2,
+     0,
+     0
+    ],
+    [
+     2,
+     0,
+     1
+    ],
+    [
+     2,
+     1,
+     0
+    ],
+    [
+     2,
+     1,
+     1
+    ]
+   ]
+  }
+ }
+}

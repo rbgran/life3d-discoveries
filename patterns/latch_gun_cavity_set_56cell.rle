@@ -1,0 +1,8 @@
+3D version=1 size=30 pos=7,11,4
+# 32-cell gun-cavity 3D SR memory latch, SET ignition (Architecture B)
+# id: latch_gun_cavity_set_56cell
+# 56 cells; open in Golly: run Scripts/Lua/3D.lua, then open this file (Ctrl-O / Shift-O)
+x=16 y=8 z=22 rule=3D3,4,5,6/6,8,11,12
+3$6b4o$6b4o$3$/3$7b2o$7b2o$3$/8$/8$/8$/8$/8$/8$/8$/2o12b2o$o14bo$4$o14
+bo$2o12b2o$/$bo12bo$4$bo12bo$$/$bo12bo$4$bo12bo$$/2o12b2o$o14bo$4$o14b
+o$2o12b2o$/8$/8$/8$/8$/8$/8$/8$/3$7b2o$7b2o$3$/3$6b4o$6b4o$3!

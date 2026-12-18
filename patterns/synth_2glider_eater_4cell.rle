@@ -1,0 +1,7 @@
+3D version=1 size=21 pos=4,6,8
+# 2-glider synthesis of the 4-cell tetrahedron c/5 eater
+# id: synth_2glider_eater_4cell
+# 24 cells; open in Golly: run Scripts/Lua/3D.lua, then open this file (Ctrl-O / Shift-O)
+x=13 y=8 z=4 rule=3D3,4,5,6/6,8,11,12
+12bo$11b2o$11b2o$12bo$2$o$o$/12bo$11b2o$11b2o$12bo$2$2o$2o$/6$2o$2o$/6
+$o$o!

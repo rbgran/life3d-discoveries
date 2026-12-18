@@ -1,0 +1,6 @@
+3D version=1 size=24 pos=4,10,10
+# 4-cell tetrahedron reusable c/5 eater
+# id: eater_4cell_tetrahedron
+# 16 cells; open in Golly: run Scripts/Lua/3D.lua, then open this file (Ctrl-O / Shift-O)
+x=16 y=4 z=5 rule=3D3,4,5,6/6,8,11,12
+2$o$o$/2$2o$2o$/2$2o$2o$/14bo$15bo$o$o$/15bo$14bo$2!

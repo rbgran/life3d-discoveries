@@ -1,0 +1,149 @@
+{
+ "id": "oscillator_p46_S3-5_B6-8-11-12",
+ "name": "Record 24-cell P=46 oscillator in S3-5/B6,8,11,12",
+ "rule": "S3-5/B6,8,11,12",
+ "neighborhood": "3D Moore, 26 neighbors, outer-totalistic",
+ "period": 46,
+ "cell_count": 24,
+ "object_cell_count": 24,
+ "object_bounding_box": [
+  6,
+  2,
+  5
+ ],
+ "bounding_box": [
+  6,
+  2,
+  5
+ ],
+ "description": "24-cell flip-symmetric oscillator (6x2x5), population 24-52, harvested from symmetric 8^3 soups during the 3D rake/breeder hunt; beats the prior P=40 record in this rule family.",
+ "kind": "oscillator",
+ "source": "holy_grail_3d_breeder/gold_p46_osc.json",
+ "cells": [
+  [
+   0,
+   0,
+   1
+  ],
+  [
+   0,
+   0,
+   2
+  ],
+  [
+   0,
+   0,
+   3
+  ],
+  [
+   0,
+   1,
+   1
+  ],
+  [
+   0,
+   1,
+   2
+  ],
+  [
+   0,
+   1,
+   3
+  ],
+  [
+   1,
+   0,
+   2
+  ],
+  [
+   1,
+   1,
+   2
+  ],
+  [
+   2,
+   0,
+   0
+  ],
+  [
+   2,
+   0,
+   4
+  ],
+  [
+   2,
+   1,
+   0
+  ],
+  [
+   2,
+   1,
+   4
+  ],
+  [
+   3,
+   0,
+   0
+  ],
+  [
+   3,
+   0,
+   4
+  ],
+  [
+   3,
+   1,
+   0
+  ],
+  [
+   3,
+   1,
+   4
+  ],
+  [
+   4,
+   0,
+   2
+  ],
+  [
+   4,
+   1,
+   2
+  ],
+  [
+   5,
+   0,
+   1
+  ],
+  [
+   5,
+   0,
+   2
+  ],
+  [
+   5,
+   0,
+   3
+  ],
+  [
+   5,
+   1,
+   1
+  ],
+  [
+   5,
+   1,
+   2
+  ],
+  [
+   5,
+   1,
+   3
+  ]
+ ],
+ "verification": {
+  "type": "oscillator",
+  "period": 46,
+  "cycles": 20
+ }
+}

@@ -1,0 +1,6 @@
+3D version=1 size=12 pos=4,5,5
+# 9-cell c/4 orthogonal 3D spaceship
+# id: ship_c4_9cell
+# 9 cells; open in Golly: run Scripts/Lua/3D.lua, then open this file (Ctrl-O / Shift-O)
+x=4 y=3 z=3 rule=3D2,3,5/4,10
+obo$$obo$/$3bo$$/obo$$obo!

@@ -1,0 +1,35 @@
+# 90-degree c/5 + c/5 true 3D AND gate (sample, output along -z)
+# id: and_gate_90deg_sample
+# rule: S3-6/B6,8,11,12
+# cells: 28
+# bounding box: 10 x 4 x 16
+# format: one live cell per line as 'x y z' (integers, normalized so min x = min y = min z = 0)
+# parts: input_A=12, input_B=16 (see JSON for part membership)
+0 0 14
+0 0 15
+0 1 14
+0 1 15
+0 2 14
+0 2 15
+0 3 14
+0 3 15
+1 1 14
+1 1 15
+1 2 14
+1 2 15
+6 0 1
+6 0 2
+6 1 1
+6 1 2
+7 0 0
+7 0 1
+7 1 0
+7 1 1
+8 0 0
+8 0 1
+8 1 0
+8 1 1
+9 0 1
+9 0 2
+9 1 1
+9 1 2

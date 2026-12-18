@@ -1,0 +1,30 @@
+# 24-cell speed-converting 2x c/5 -> 4x c/6 multiplier
+# id: multiplier_2to4_speed_converting_24cell
+# rule: S3-6/B6,8,11
+# cells: 24
+# bounding box: 17 x 4 x 4
+# format: one live cell per line as 'x y z' (integers, normalized so min x = min y = min z = 0)
+0 1 0
+0 1 1
+0 1 2
+0 1 3
+0 2 0
+0 2 1
+0 2 2
+0 2 3
+1 1 1
+1 1 2
+1 2 1
+1 2 2
+15 1 1
+15 1 2
+15 2 1
+15 2 2
+16 0 1
+16 0 2
+16 1 1
+16 1 2
+16 2 1
+16 2 2
+16 3 1
+16 3 2

@@ -1,0 +1,6 @@
+3D version=1 size=14 pos=4,6,5
+# Record 24-cell P=46 oscillator in S3-5/B6,8,11,12
+# id: oscillator_p46_S3-5_B6-8-11-12
+# 24 cells; open in Golly: run Scripts/Lua/3D.lua, then open this file (Ctrl-O / Shift-O)
+x=6 y=2 z=5 rule=3D3,4,5/6,8,11,12
+2b2o$2b2o$/o4bo$o4bo$/2o2b2o$2o2b2o$/o4bo$o4bo$/2b2o$2b2o!

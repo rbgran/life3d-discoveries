@@ -1,0 +1,31 @@
+# 2-glider synthesis of the 4-cell tetrahedron c/5 eater
+# id: synth_2glider_eater_4cell
+# rule: S3-6/B6,8,11,12
+# object: 4 cells, bounding box 2 x 2 x 2
+# initial configuration below: 24 cells, bounding box 13 x 8 x 4
+# format: one live cell per line as 'x y z' (integers, normalized so min x = min y = min z = 0)
+# parts: ship_a=12, ship_b=12 (see JSON for part membership)
+0 6 0
+0 6 1
+0 6 2
+0 6 3
+0 7 0
+0 7 1
+0 7 2
+0 7 3
+1 6 1
+1 6 2
+1 7 1
+1 7 2
+11 1 0
+11 1 1
+11 2 0
+11 2 1
+12 0 0
+12 0 1
+12 1 0
+12 1 1
+12 2 0
+12 2 1
+12 3 0
+12 3 1

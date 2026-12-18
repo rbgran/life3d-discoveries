@@ -1,0 +1,71 @@
+{
+ "id": "puffer_c2_static_rail_6cell",
+ "name": "6-cell minimal seed of the c/2 static-rail puffer",
+ "rule": "S2,3,5/B4,10",
+ "neighborhood": "3D Moore, 26 neighbors, outer-totalistic",
+ "period": 2,
+ "cell_count": 6,
+ "object_cell_count": 6,
+ "object_bounding_box": [
+  2,
+  3,
+  3
+ ],
+ "bounding_box": [
+  2,
+  3,
+  3
+ ],
+ "description": "Minimal seed that grows into a c/2 puffer moving in -x and laying a stationary rail behind it; population grows by 2 per period of 2. Also works in S2,3,5/B4, S2,3,5/B4,9, S2,3,5/B4,10,11, S2,3/B4 and S2,3/B4,10.",
+ "kind": "puffer",
+ "source": "holy_grail_puffer_rake/results.json : verified_discoveries[2]",
+ "cells": [
+  [
+   0,
+   0,
+   1
+  ],
+  [
+   0,
+   1,
+   0
+  ],
+  [
+   0,
+   1,
+   2
+  ],
+  [
+   1,
+   0,
+   2
+  ],
+  [
+   1,
+   2,
+   0
+  ],
+  [
+   1,
+   2,
+   1
+  ]
+ ],
+ "also_works_in": [
+  "S2,3,5/B4",
+  "S2,3,5/B4,9",
+  "S2,3,5/B4,10,11",
+  "S2,3/B4",
+  "S2,3/B4,10"
+ ],
+ "verification": {
+  "type": "puffer",
+  "period": 2,
+  "direction": [
+   -1,
+   0,
+   0
+  ],
+  "ticks": 80
+ }
+}

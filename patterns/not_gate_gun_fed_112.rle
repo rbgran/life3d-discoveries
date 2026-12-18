@@ -1,0 +1,13 @@
+3D version=1 size=66 pos=4,28,12
+# Live gun-fed 3D NOT gate (88-cell single-barrel gun + signal [1,0,1,0])
+# id: not_gate_gun_fed_112
+# 112 cells; open in Golly: run Scripts/Lua/3D.lua, then open this file (Ctrl-O / Shift-O)
+x=58 y=10 z=42 rule=3D3,4,5,6/6,8,11,12
+2$51bo$50bo$6$/2$50bo$51bo$6$/10$/10$/10$/10$/40bo16bo$41b2o12b2o$41bo
+14bo$$44bo8bo$44bo8bo$$41bo14bo$41b2o12b2o$42bo12bo$/40b2o14b2o$$42bo1
+2bo$$44b2o6b2o$44b2o6b2o$$42bo12bo$$40b2obo10bob2o$/40b2o14b2o$$42bo12
+bo$$44b2o6b2o$44b2o6b2o$$42bo12bo$$40bob2o10b2obo$/40bo16bo$41b2o12b2o
+$41bo14bo$$44bo8bo$44bo8bo$$41bo14bo$41b2o12b2o$42bo12bo$/10$/10$/10$/
+10$/10$/10$/10$/10$/10$/10$/10$/10$/10$/10$/10$/10$/10$/10$/10$/10$/10
+$/10$/10$/10$/10$/10$/10$/10$/10$/10$/3$o12b2o$2o10bo$2o10bo$o12b2o$3$
+/3$o12b2o$2o10bo$2o10bo$o12b2o$3!

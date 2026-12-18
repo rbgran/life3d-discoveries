@@ -1,0 +1,6 @@
+3D version=1 size=14 pos=4,6,4
+# P18 oscillator in S3-5/B6,10 (14 cells)
+# id: oscillator_p18_S3-5_B6-10
+# 14 cells; open in Golly: run Scripts/Lua/3D.lua, then open this file (Ctrl-O / Shift-O)
+x=6 y=3 z=6 rule=3D3,4,5/6,10
+$4b2o$$/4bo$4bo$$/$3bo$$/2bo$bo$$/obo$obo$bo$/bo$o!

@@ -1,0 +1,7 @@
+3D version=1 size=28 pos=4,12,11
+# 8-cell speed-converting 180-degree c/5 -> c/6 reflector
+# id: reflector_180_c5_to_c6_8cell
+# 20 cells; open in Golly: run Scripts/Lua/3D.lua, then open this file (Ctrl-O / Shift-O)
+x=20 y=5 z=7 rule=3D3,4,5,6/6,8
+18bo$2$16bo$16bo$/18b2o$18bo$$16bo$17bo$/5$/$o$o$2$/$2o$2o$2$/$2o$2o$2
+$/$o$o$2!

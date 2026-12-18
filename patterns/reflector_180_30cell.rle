@@ -1,0 +1,8 @@
+3D version=1 size=28 pos=4,9,12
+# 30-cell 180-degree c/5 -> c/5 reflector (original)
+# id: reflector_180_30cell
+# 42 cells; open in Golly: run Scripts/Lua/3D.lua, then open this file (Ctrl-O / Shift-O)
+x=20 y=10 z=4 rule=3D3,4,5,6/6,8,11,12
+19bo$17b2o$18bo$$o$o$$18bo$17b2o$17bo$/18b2o$$17bo$$2o$2o$$17bo$$16bob
+2o$/18b2o$$17bo$$2o$2o$$17bo$$16b2obo$/19bo$17b2o$18bo$$o$o$$18bo$17b2
+o$17bo!

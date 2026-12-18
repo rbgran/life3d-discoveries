@@ -1,0 +1,75 @@
+3D Life discovery pack - exact infinite sparse-grid verification
+36 pattern files in /workspace/life3d/repo_life3d_discoveries/patterns
+
+pattern                                  rule             cells  result  details
+---------------------------------------------------------------------------------------------------
+and_gate_90deg_sample                    S3-6/B6,8,11,12     28  PASS    A+B -> ship p5 -z; A alone -> ship p5 +x; B alone -> ship p5 +z
+bays4555_eater_6cell_a                   S4-5/B5             16  PASS    6-cell catalyst is a still life: True; single shot recovered at t=6; 12 consecutive glider shots every 6 ticks -> exact catalyst 6 ticks after the last shot: True
+bays4555_eater_6cell_b                   S4-5/B5             16  PASS    6-cell catalyst is a still life: True; single shot recovered at t=6; 12 consecutive glider shots every 6 ticks -> exact catalyst 6 ticks after the last shot: True
+bays5766_eater_7cell                     S5-7/B6             17  PASS    7-cell catalyst is a still life: True; single shot recovered at t=6; 12 consecutive glider shots every 6 ticks -> exact catalyst 6 ticks after the last shot: True
+eater_4cell_tetrahedron                  S3-6/B6,8,11,12     16  PASS    eater is a still life: True; single-shot recovery ticks by phase: [47, 46, 45, 44, 43]; 5 consecutive shots every 33 ticks -> recovered exact eater 34 ticks after the last period: True
+gun_single_barrel_60_p33                 S3-6/B6,8,11,12     60  PASS    core periodic with period 33 for 10 periods (from t=0): True; fundamental: True; t=330: 10 +z and 0 -z c/5 ships, debris components 0
+gun_twin_barrel_56_family_p43            S3-6/B6,8,11,12     56  PASS    core periodic with period 43 for 6 periods (from t=0): True; fundamental: True; t=258: 6 +z and 6 -z c/5 ships, debris components 0
+gun_twin_barrel_56_family_p53            S3-6/B6,8,11,12     56  PASS    core periodic with period 53 for 6 periods (from t=0): True; fundamental: True; t=318: 6 +z and 6 -z c/5 ships, debris components 0
+gun_twin_barrel_56_family_p76            S3-6/B6,8,11,12     56  PASS    core periodic with period 76 for 6 periods (from t=0): True; fundamental: True; t=456: 12 +z and 12 -z c/5 ships, debris components 0
+gun_twin_barrel_56_family_p96            S3-6/B6,8,11,12     56  PASS    core periodic with period 96 for 6 periods (from t=0): True; fundamental: True; t=576: 12 +z and 12 -z c/5 ships, debris components 0
+gun_twin_barrel_56_p33                   S3-6/B6,8,11,12     56  PASS    core periodic with period 33 for 10 periods (from t=0): True; fundamental: True; t=330: 10 +z and 10 -z c/5 ships, debris components 0
+gun_twin_barrel_84_family_p43            S3-6/B6,8,11,12     84  PASS    core periodic with period 43 for 6 periods (from t=0): True; fundamental: True; t=258: 6 +z and 6 -z c/5 ships, debris components 0
+gun_twin_barrel_84_family_p53            S3-6/B6,8,11,12     84  PASS    core periodic with period 53 for 6 periods (from t=0): True; fundamental: True; t=318: 6 +z and 6 -z c/5 ships, debris components 0
+gun_twin_barrel_84_family_p76            S3-6/B6,8,11,12     84  PASS    core periodic with period 76 for 6 periods (from t=1): True; fundamental: True; t=456: 12 +z and 12 -z c/5 ships, debris components 0
+gun_twin_barrel_84_family_p96            S3-6/B6,8,11,12     84  PASS    core periodic with period 96 for 6 periods (from t=1): True; fundamental: True; t=576: 12 +z and 12 -z c/5 ships, debris components 0
+gun_twin_barrel_84_p33                   S3-6/B6,8,11,12     84  PASS    core periodic with period 33 for 10 periods (from t=1): True; fundamental: True; t=330: 10 +z and 10 -z c/5 ships, debris components 0
+latch_gun_cavity_reset_68cell            S3-6/B6,8,11,12     68  PASS    STATE 0 cavity is a 32-cell still life: True; exact cavity restored at t=42; afterwards cavity intact: True; escaping ships 2 ['+z', '-z'] (expected 2), debris 0
+latch_gun_cavity_set_56cell              S3-6/B6,8,11,12     56  PASS    STATE 0 cavity is a 32-cell still life: True; core locked into the 56-cell gun orbit from t=45 and stays there: True; core period 33 fundamental: True; t=400: 11 +z and 11 -z c/5 readout ships, debris 0
+latch_shuttle_hold1_44cell               S3-6/B6,8,11,12     44  PASS    STATE 0 cavity is a 32-cell still life: True; STATE 1 returns exactly to t=0 first at t=124 (expected 124), checked 5 periods; stays inside its 18x8x4 box (silent, no emissions): True; cavity intact throughout: True
+latch_shuttle_reset_60cell               S3-6/B6,8,11,12     60  PASS    STATE 0 cavity is a 32-cell still life: True; exact cavity restored at t=26; afterwards cavity intact: True; escaping ships 0 [] (expected 0), debris 0
+multiplier_2to4_cross_24cell             S3-6/B6,8,11        24  PASS    t=200: S3-6/B6,8,11: 4 c/5 ships ['+x', '+z', '-x', '-z'], debris 0 -> ok; S3-6/B6,8,11,12: 4 c/5 ships ['+x', '+z', '-x', '-z'], debris 0 -> ok
+multiplier_2to4_speed_converting_24cell  S3-6/B6,8,11        24  PASS    t=200: S3-6/B6,8,11: 4 c/6 ships ['+y', '+z', '-y', '-z'], debris 2 -> ok
+not_gate_gun_fed_112                     S3-6/B6,8,11,12    112  PASS    clock gun alone emits baseline +z stream; with signal [1, 0, 1, 0] the first 4 clock slots read [0, 1, 0, 1] at t=330 (expected [0, 1, 0, 1]); debris 0; unexpected extra ships 0
+not_oscillator_2gun_184_p33              S3-6/B6,8,11,12    184  PASS    state(t+33) == state(t) from t=146 (checked 10 cycles to t=476): True; fundamental: True; bounded, bbox stays 48x14x51: True
+oscillator_p16_S3-5_B6-10                S3-5/B6,10          40  PASS    returns exactly to t=0 first at t=16 (expected 16); 6-connected components: 4
+oscillator_p18_S3-5_B6-10                S3-5/B6,10          14  PASS    returns exactly to t=0 first at t=18 (expected 18); 6-connected components: 1
+oscillator_p46_S3-5_B6-8-11-12           S3-5/B6,8,11,12     24  PASS    returns exactly to t=0 first at t=46 (expected 46); 6-connected components: 4
+puffer_c2_static_rail_6cell              S2,3,5/B4,10         6  PASS    t=20..80: head advances 1 cell in -x every 2 ticks (c/2): True; +2 cells per period: True; rail behind the head is static: True; pop 22 -> 82
+reflector_180_16cell                     S3-6/B6,8,11,12     28  PASS    catalyst is a still life: True; 3 consecutive shot(s) 220 ticks apart -> 3 returning c/5 ship(s) heading -x, catalyst intact: True, other components: 0; lane offsets (dy,dz) [(0, 0)]
+reflector_180_30cell                     S3-6/B6,8,11,12     42  PASS    catalyst is a still life: True; 2 consecutive shot(s) 220 ticks apart -> 2 returning c/5 ship(s) heading -x, catalyst intact: True, other components: 0; lane offsets (dy,dz) [(0, 0)]
+reflector_180_c5_to_c6_8cell             S3-6/B6,8           20  PASS    catalyst is a still life: True; 2 consecutive shot(s) 220 ticks apart -> 2 returning c/6 ship(s) heading -x, catalyst intact: True, other components: 0
+replicator_c1_xor_8cell                  S2,3,5/B4,10         8  PASS    pop at t=3k for k=0..20: [8, 16, 16, 32, 16, 32, 32, 64, 16]... matches 8*2^popcount(k): True; all copies are 2x2 squares: True; span grows at c/1 (z in [-t, t+3]): True
+ship_2c14_S3-5_B6-8                      S3-5/B6,8           20  PASS    period 14, displacement (-2, 0, 0) ((-2, 0, 0)), 10 periods checked; populations over cycle [10, 12, 14, 20]
+ship_c4_9cell                            S2,3,5/B4,10         9  PASS    period 4, displacement (1, 0, 0) (+x), 20 periods checked; populations over cycle [9, 10, 13]
+synth_2glider_eater_4cell                S3-6/B6,8,11,12     24  PASS    settles to a single 4-cell still life at t=67 (expected 67), unchanged to t=150; identical to the 4-cell tetrahedron eater: True; synthesized eater absorbs a c/5 test ship and recovers exactly: True
+synth_6glider_reflector_16cell           S3-6/B6,8,11,12     80  PASS    t=0: 6 isolated components, all c/5 ships: True; settles to the exact 16-cell reflector at t=113 (expected 113), unchanged to t=200: True; result is a still life: True
+---------------------------------------------------------------------------------------------------
+36/36 PASS  - 100% PASS
+
+Multi-stage 3D circuits (circuits/verify_circuits.py)=== 1. Verifying 2-Stage Cascaded NAND -> FANOUT ===
+  (0,0): ships=2 dirs=[(0, -1, 0), (0, 1, 0)] debris=0 maxpop=128 PASS
+  (0,1): ships=2 dirs=[(0, -1, 0), (0, 1, 0)] debris=0 maxpop=140 PASS
+  (1,0): ships=2 dirs=[(0, -1, 0), (0, 1, 0)] debris=0 maxpop=144 PASS
+  (1,1): ships=0 dirs=[] debris=0 maxpop=118 PASS
+
+=== 2. Verifying Live Gun-Clocked 4/4 3D NAND ===
+  (0,0): gun_exact=True +x_ships=18 (exp 18) debris=0 maxpop=400 PASS
+  (0,1): gun_exact=True +x_ships=18 (exp 18) debris=0 maxpop=400 PASS
+  (1,0): gun_exact=True +x_ships=18 (exp 18) debris=0 maxpop=400 PASS
+  (1,1): gun_exact=True +x_ships=17 (exp 17) debris=0 maxpop=384 PASS
+
+=== 3. Verifying Zero-Debris Single-Lane 3D Half-Adder ===
+  (0,0): SUM=0 (exp 0) CARRY=0 (exp 0) debris=0 maxpop=98 PASS
+  (0,1): SUM=1 (exp 1) CARRY=0 (exp 0) debris=0 maxpop=72 PASS
+  (1,0): SUM=1 (exp 1) CARRY=0 (exp 0) debris=0 maxpop=73 PASS
+  (1,1): SUM=0 (exp 0) CARRY=1 (exp 1) debris=0 maxpop=122 PASS
+  Exact single-lane SUM (identical dir, roll, phase, position for 01 & 10): True
+
+=== 4. Verifying Zero-Debris Clocked 1-Bit 3D D-Latch ===
+  Write (Q=0, D=0) -> Q'=0: exact_static_40=True maxpop=70 PASS
+  Write (Q=0, D=1) -> Q'=1: exact_P124_periodic=True maxpop=118 PASS
+  Write (Q=1, D=0) -> Q'=0: exact_static_40=True maxpop=84 PASS
+  Write (Q=1, D=1) -> Q'=1: exact_P124_periodic=True maxpop=118 PASS
+  HOLD-0 exact still life: True | HOLD-1 exact P=124 periodic: True
+
+============================================================
+OVERALL: ALL 4 CIRCUITS PASS (16/16 ROWS + HOLD 0/1, 0 DEBRIS) in 12.85s
+============================================================
+
+circuits: PASS

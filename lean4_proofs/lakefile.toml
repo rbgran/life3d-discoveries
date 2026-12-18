@@ -1,0 +1,20 @@
+name = "life3d"
+version = "0.1.0"
+defaultTargets = ["Theorems"]
+
+[[lean_lib]]
+name = "Life3D"
+
+[[lean_lib]]
+name = "Rules"
+
+[[lean_lib]]
+name = "Patterns"
+globs = ["Patterns.+"]
+
+[[lean_lib]]
+name = "Theorems"
+globs = ["Theorems.+"]
+
+[[lean_lib]]
+name = "Fast"

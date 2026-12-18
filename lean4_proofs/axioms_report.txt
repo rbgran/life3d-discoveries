@@ -1,0 +1,176 @@
+'half_adder_row00' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ half_adder_row00._native.native_decide.ax_1_1]
+'half_adder_row01' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ half_adder_row01._native.native_decide.ax_1_1]
+'half_adder_row10' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ half_adder_row10._native.native_decide.ax_1_1]
+'half_adder_row11' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ half_adder_row11._native.native_decide.ax_1_1]
+'half_adder_truth_table' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ half_adder_row00._native.native_decide.ax_1_1,
+ half_adder_row01._native.native_decide.ax_1_1,
+ half_adder_row10._native.native_decide.ax_1_1,
+ half_adder_row11._native.native_decide.ax_1_1]
+'dlatch_write_0_0' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ dlatch_write_0_0._native.native_decide.ax_1_1]
+'dlatch_write_0_1' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ dlatch_write_0_1._native.native_decide.ax_1_1]
+'dlatch_write_1_0' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ dlatch_write_1_0._native.native_decide.ax_1_1]
+'dlatch_write_1_1' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ dlatch_write_1_1._native.native_decide.ax_1_1]
+'dlatch_d0_is_state0' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ dlatch_d0_is_state0._native.native_decide.ax_1_1]
+'dlatch_d1_is_periodic_state1' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ dlatch_d1_is_periodic_state1._native.native_decide.ax_1_1]
+'dlatch_hold0' depends on axioms: [propext, Classical.choice, Quot.sound, dlatch_hold0._native.native_decide.ax_1_1]
+'ship_c5_period' depends on axioms: [propext, Classical.choice, Quot.sound, ship_c5_period._native.native_decide.ax_1_1]
+'translate_translate' depends on axioms: [propext, Quot.sound]
+'ship_c5_translates' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ ship_c5_period._native.native_decide.ax_1_1]
+'eater_4cell_still' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ eater_4cell_still._native.native_decide.ax_1_1]
+'eater_eats_phase0' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ eater_eats_phase0._native.native_decide.ax_1_1]
+'eater_eats_phase1' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ eater_eats_phase1._native.native_decide.ax_1_1]
+'eater_eats_phase2' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ eater_eats_phase2._native.native_decide.ax_1_1]
+'eater_eats_phase3' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ eater_eats_phase3._native.native_decide.ax_1_1]
+'eater_eats_phase4' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ eater_eats_phase4._native.native_decide.ax_1_1]
+'eater_eats_all_5_phases' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ eater_eats_phase0._native.native_decide.ax_1_1,
+ eater_eats_phase1._native.native_decide.ax_1_1,
+ eater_eats_phase2._native.native_decide.ax_1_1,
+ eater_eats_phase3._native.native_decide.ax_1_1,
+ eater_eats_phase4._native.native_decide.ax_1_1]
+'reflector_16cell_still' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ reflector_16cell_still._native.native_decide.ax_1_1]
+'reflector_16cell_reflects' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ reflector_16cell_reflects._native.native_decide.ax_1_1]
+'reflOut_is_minus_x_ship' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ reflOut_is_minus_x_ship._native.native_decide.ax_1_1]
+'gun_56cell_p33_emits' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ gun_56cell_p33_emits._native.native_decide.ax_1_1]
+'gun_56cell_emitted_are_c5_ships' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ gun_56cell_emitted_are_c5_ships._native.native_decide.ax_1_1]
+'gun_60cell_single_barrel_p33_emits' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ gun_60cell_single_barrel_p33_emits._native.native_decide.ax_1_1]
+'gun_60cell_emitted_is_plus_z_ship' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ gun_60cell_emitted_is_plus_z_ship._native.native_decide.ax_1_1]
+'sr_latch_hold0' depends on axioms: [propext, Classical.choice, Quot.sound, sr_latch_hold0._native.native_decide.ax_1_1]
+'sr_latch_set' depends on axioms: [propext, Classical.choice, Quot.sound, sr_latch_set._native.native_decide.ax_1_1]
+'setResult_is_gun' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ setResult_is_gun._native.native_decide.ax_1_1]
+'sr_latch_hold1' depends on axioms: [propext, Classical.choice, Quot.sound, sr_latch_hold1._native.native_decide.ax_1_1]
+'sr_latch_hold1_core_intact' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ sr_latch_hold1_core_intact._native.native_decide.ax_1_1]
+'sr_latch_reset' depends on axioms: [propext, Classical.choice, Quot.sound, sr_latch_reset._native.native_decide.ax_1_1]
+'reset_cavity_is_cavity32' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ reset_cavity_is_cavity32._native.native_decide.ax_1_1]
+'oscillator_24cell_p46_returns' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ oscillator_24cell_p46_returns._native.native_decide.ax_1_1]
+'oscillator_24cell_p46_minimal' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ oscillator_24cell_p46_minimal._native.native_decide.ax_1_1]
+'bays4555_eater6a_still' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ bays4555_eater6a_still._native.native_decide.ax_1_1]
+'bays4555_eater6a_eats' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ bays4555_eater6a_eats._native.native_decide.ax_1_1]
+'bays4555_eater6b_still' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ bays4555_eater6b_still._native.native_decide.ax_1_1]
+'bays4555_eater6b_eats' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ bays4555_eater6b_eats._native.native_decide.ax_1_1]
+'bays5766_eater7_still' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ bays5766_eater7_still._native.native_decide.ax_1_1]
+'bays5766_eater7_eats' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ bays5766_eater7_eats._native.native_decide.ax_1_1]
+'eater_2glider_synth' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ eater_2glider_synth._native.native_decide.ax_1_1]
+'reflector_6glider_synth' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ reflector_6glider_synth._native.native_decide.ax_1_1]
+'Life3D.fastStepR_same' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Life3D.fastStepN_same' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Life3D.fastSteps_same' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Life3D.sameB_of_fast' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Life3D.sameB_of_fastR' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Life3D.rule_window_invariance' depends on axioms: [propext, Classical.choice, Quot.sound]

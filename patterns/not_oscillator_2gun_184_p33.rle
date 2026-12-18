@@ -1,0 +1,17 @@
+3D version=1 size=59 pos=5,22,4
+# 184-cell 2-gun 90-degree periodic NOT oscillator (P=33)
+# id: not_oscillator_2gun_184_p33
+# 184 cells; open in Golly: run Scripts/Lua/3D.lua, then open this file (Ctrl-O / Shift-O)
+x=48 y=14 z=51 rule=3D3,4,5,6/6,8,11,12
+2$41bo$40bo$10$/2$40bo$41bo$10$/14$/14$/14$/14$/30bo16bo$31b2o12b2o$31
+bo14bo$$34bo8bo$34bo8bo$$31bo14bo$31b2o12b2o$32bo12bo$4$/30b2o14b2o$$3
+2bo12bo$$34b2o6b2o$34b2o6b2o$$32bo12bo$$30b2obo10bob2o$4$/30b2o14b2o$$
+32bo12bo$$34b2o6b2o$34b2o6b2o$$32bo12bo$$30bob2o10b2obo$4$/30bo16bo$31
+b2o12b2o$31bo14bo$$34bo8bo$34bo8bo$$31bo14bo$31b2o12b2o$32bo12bo$4$/14
+$/14$/14$/14$/14$/14$/14$/14$/14$/14$/14$/14$/14$/14$/14$/14$/14$/14$/
+14$/14$/14$/14$/14$/4$6b4o$8$7b2o$/4$7b2o$6bo2bo$6bo2bo$4$6bo2bo$6bo2b
+o$7bo$/5$6bo2bo$7b2o$4$7b2o$6bo2bo$6bob2o$/8$6bo2bo$6bo2bo$3$7b2o$/7$7
+b2o$2$7b2o$3$/8$6b4o$6b4o$4$/14$/14$/14$/14$/6$bo$o$6$/6$o$bo$6$/8$6b4
+o$6b4o$4$/7$7b2o$2$7b2o$3$/8$6bo2bo$6bo2bo$3$7b2o$/5$6bo2bo$7b2o$4$7b2
+o$6bo2bo$6bob2o$/4$7b2o$6bo2bo$6bo2bo$4$6bo2bo$6bo2bo$7bo$/4$6b4o$8$7b
+2o!

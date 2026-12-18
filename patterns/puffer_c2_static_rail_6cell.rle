@@ -1,0 +1,6 @@
+3D version=1 size=11 pos=4,4,4
+# 6-cell minimal seed of the c/2 static-rail puffer
+# id: puffer_c2_static_rail_6cell
+# 6 cells; open in Golly: run Scripts/Lua/3D.lua, then open this file (Ctrl-O / Shift-O)
+x=2 y=3 z=3 rule=3D2,3,5/4,10
+$o$bo$/o$$bo$/bo$o!

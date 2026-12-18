@@ -1,0 +1,14 @@
+# 6-cell minimal seed of the c/2 static-rail puffer
+# id: puffer_c2_static_rail_6cell
+# rule: S2,3,5/B4,10
+# also works in: S2,3,5/B4, S2,3,5/B4,9, S2,3,5/B4,10,11, S2,3/B4, S2,3/B4,10
+# cells: 6
+# bounding box: 2 x 3 x 3
+# period: 2
+# format: one live cell per line as 'x y z' (integers, normalized so min x = min y = min z = 0)
+0 0 1
+0 1 0
+0 1 2
+1 0 2
+1 2 0
+1 2 1

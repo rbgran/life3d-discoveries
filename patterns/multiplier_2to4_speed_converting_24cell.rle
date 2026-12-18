@@ -1,0 +1,6 @@
+3D version=1 size=25 pos=4,10,10
+# 24-cell speed-converting 2x c/5 -> 4x c/6 multiplier
+# id: multiplier_2to4_speed_converting_24cell
+# 24 cells; open in Golly: run Scripts/Lua/3D.lua, then open this file (Ctrl-O / Shift-O)
+x=17 y=4 z=4 rule=3D3,4,5,6/6,8,11
+$o$o$$/16bo$2o13b2o$2o13b2o$16bo$/16bo$2o13b2o$2o13b2o$16bo$/$o$o!

@@ -1,0 +1,68 @@
+# 32-cell silent shuttle-memory 3D SR latch, RESET (Architecture A)
+# id: latch_shuttle_reset_60cell
+# rule: S3-6/B6,8,11,12
+# also works in: S3-6,10/B6,8,11,12
+# object: 44 cells, bounding box 18 x 8 x 4
+# initial configuration below: 60 cells, bounding box 18 x 8 x 11
+# format: one live cell per line as 'x y z' (integers, normalized so min x = min y = min z = 0)
+# parts: state1_at_reset_phase=44, reset_z_ship=16 (see JSON for part membership)
+0 0 7
+0 0 10
+0 1 7
+0 1 10
+0 6 7
+0 6 10
+0 7 7
+0 7 10
+1 0 7
+1 0 10
+1 1 8
+1 1 9
+1 6 8
+1 6 9
+1 7 7
+1 7 10
+4 3 7
+4 3 8
+4 3 9
+4 3 10
+4 4 7
+4 4 8
+4 4 9
+4 4 10
+5 3 8
+5 3 9
+5 4 8
+5 4 9
+10 3 1
+10 3 2
+10 4 0
+10 4 1
+10 5 0
+10 5 1
+10 6 1
+10 6 2
+11 3 1
+11 3 2
+11 4 0
+11 4 1
+11 5 0
+11 5 1
+11 6 1
+11 6 2
+16 0 7
+16 0 10
+16 1 8
+16 1 9
+16 6 8
+16 6 9
+16 7 7
+16 7 10
+17 0 7
+17 0 10
+17 1 7
+17 1 10
+17 6 7
+17 6 10
+17 7 7
+17 7 10

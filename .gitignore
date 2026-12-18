@@ -1,0 +1,18 @@
+# Lean build artifacts
+.lake/
+lean4_proofs/.lake/
+*.olean
+*.ilean
+*.trace
+
+# Python
+__pycache__/
+*.pyc
+
+# OS / editor
+.DS_Store
+Thumbs.db
+*.swp
+
+# local scratch
+*.log.tmp

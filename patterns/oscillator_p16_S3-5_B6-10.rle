@@ -1,0 +1,7 @@
+3D version=1 size=16 pos=4,4,7
+# P16 oscillator in S3-5/B6,10 (40 cells)
+# id: oscillator_p16_S3-5_B6-10
+# 40 cells; open in Golly: run Scripts/Lua/3D.lua, then open this file (Ctrl-O / Shift-O)
+x=8 y=8 z=3 rule=3D3,4,5/6,10
+$3bo$2bo2bo$6bo$bo$2bo2bo$4bo$$/o5b2o$o2bo$2bo2bo$6bo$bo$2bo2bo$4bo2bo
+$2o5bo$/2o4b2o$2o4b2o$4$2o4b2o$2o4b2o!

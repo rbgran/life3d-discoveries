@@ -1,0 +1,9 @@
+3D version=1 size=30 pos=4,10,13
+# 84-cell twin-barrel 3D glider gun (P=53), symmetric P = 33 + 10k
+# id: gun_twin_barrel_84_family_p53
+# 84 cells; open in Golly: run Scripts/Lua/3D.lua, then open this file (Ctrl-O / Shift-O)
+x=22 y=10 z=4 rule=3D3,4,5,6/6,8,11,12
+o20bo$b2o16b2o$bo18bo$$6bo8bo$6bo8bo$$bo18bo$b2o16b2o$2bo16bo$/2o18b2o
+$$2bo16bo$$6b2o6b2o$6b2o6b2o$$2bo16bo$$2obo14bob2o$/2o18b2o$$2bo16bo$$
+6b2o6b2o$6b2o6b2o$$2bo16bo$$ob2o14b2obo$/o20bo$b2o16b2o$bo18bo$$6bo8bo
+$6bo8bo$$bo18bo$b2o16b2o$2bo16bo!

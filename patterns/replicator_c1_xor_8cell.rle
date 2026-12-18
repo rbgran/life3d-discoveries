@@ -1,0 +1,6 @@
+3D version=1 size=12 pos=5,5,4
+# 8-cell light-speed (c/1) 1D Rule-90 XOR replicator
+# id: replicator_c1_xor_8cell
+# 8 cells; open in Golly: run Scripts/Lua/3D.lua, then open this file (Ctrl-O / Shift-O)
+x=2 y=2 z=4 rule=3D2,3,5/4,10
+2o$2o$/2$/2$/2o$2o!

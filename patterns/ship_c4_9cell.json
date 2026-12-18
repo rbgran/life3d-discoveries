@@ -1,0 +1,79 @@
+{
+ "id": "ship_c4_9cell",
+ "name": "9-cell c/4 orthogonal 3D spaceship",
+ "rule": "S2,3,5/B4,10",
+ "neighborhood": "3D Moore, 26 neighbors, outer-totalistic",
+ "period": 4,
+ "cell_count": 9,
+ "object_cell_count": 9,
+ "object_bounding_box": [
+  4,
+  3,
+  3
+ ],
+ "bounding_box": [
+  4,
+  3,
+  3
+ ],
+ "description": "Orthogonal spaceship, period 4, displacement (+1,0,0) per 4 ticks; phase populations 9,10,10,13. Note: S2,3,5/B4,10 is an explosively fertile rule (99.7% of dense 3^3-6^3 soups explode).",
+ "kind": "spaceship",
+ "source": "holy_grail_puffer_rake/results.json : verified_discoveries[0]",
+ "cells": [
+  [
+   0,
+   0,
+   0
+  ],
+  [
+   0,
+   0,
+   2
+  ],
+  [
+   0,
+   2,
+   0
+  ],
+  [
+   0,
+   2,
+   2
+  ],
+  [
+   2,
+   0,
+   0
+  ],
+  [
+   2,
+   0,
+   2
+  ],
+  [
+   2,
+   2,
+   0
+  ],
+  [
+   2,
+   2,
+   2
+  ],
+  [
+   3,
+   1,
+   1
+  ]
+ ],
+ "verification": {
+  "type": "spaceship",
+  "period": 4,
+  "displacement": [
+   1,
+   0,
+   0
+  ],
+  "periods": 20
+ }
+}

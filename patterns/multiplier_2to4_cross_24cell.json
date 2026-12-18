@@ -1,0 +1,181 @@
+{
+ "id": "multiplier_2to4_cross_24cell",
+ "name": "24-cell zero-debris 2 -> 4 c/5 cross-multiplier",
+ "rule": "S3-6/B6,8,11",
+ "neighborhood": "3D Moore, 26 neighbors, outer-totalistic",
+ "period": null,
+ "cell_count": 24,
+ "object_cell_count": 24,
+ "object_bounding_box": [
+  18,
+  2,
+  4
+ ],
+ "bounding_box": [
+  18,
+  2,
+  4
+ ],
+ "description": "Two 12-cell c/5 ships colliding head-on along +x/-x emit four clean c/5 ships along +x, -x, +z and -z with zero debris. Identical in S3-6/B6,8,11,12, where it forms the core of the twin-barrel guns.",
+ "kind": "multiplier",
+ "source": "holy_grail_2to3_gun/results.json : breakthroughs.zero_debris_2_to_4_ship_multipliers (S3-6/B6,8,11, head_on_c5_12)",
+ "cells": [
+  [
+   0,
+   0,
+   0
+  ],
+  [
+   0,
+   0,
+   1
+  ],
+  [
+   0,
+   0,
+   2
+  ],
+  [
+   0,
+   0,
+   3
+  ],
+  [
+   0,
+   1,
+   0
+  ],
+  [
+   0,
+   1,
+   1
+  ],
+  [
+   0,
+   1,
+   2
+  ],
+  [
+   0,
+   1,
+   3
+  ],
+  [
+   1,
+   0,
+   1
+  ],
+  [
+   1,
+   0,
+   2
+  ],
+  [
+   1,
+   1,
+   1
+  ],
+  [
+   1,
+   1,
+   2
+  ],
+  [
+   16,
+   0,
+   1
+  ],
+  [
+   16,
+   0,
+   2
+  ],
+  [
+   16,
+   1,
+   1
+  ],
+  [
+   16,
+   1,
+   2
+  ],
+  [
+   17,
+   0,
+   0
+  ],
+  [
+   17,
+   0,
+   1
+  ],
+  [
+   17,
+   0,
+   2
+  ],
+  [
+   17,
+   0,
+   3
+  ],
+  [
+   17,
+   1,
+   0
+  ],
+  [
+   17,
+   1,
+   1
+  ],
+  [
+   17,
+   1,
+   2
+  ],
+  [
+   17,
+   1,
+   3
+  ]
+ ],
+ "also_works_in": [
+  "S3-6/B6,8,11,12",
+  "S3-6,10/B6,8,11",
+  "S3-6,10/B6,8,11,12"
+ ],
+ "verification": {
+  "type": "reaction",
+  "ticks": 200,
+  "expected_ships": 4,
+  "expected_ship_period": 5,
+  "expected_velocities": [
+   [
+    1,
+    0,
+    0
+   ],
+   [
+    -1,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    1
+   ],
+   [
+    0,
+    0,
+    -1
+   ]
+  ],
+  "expected_debris": 0,
+  "also_check_rules": [
+   "S3-6/B6,8,11,12"
+  ]
+ }
+}

@@ -1,0 +1,6 @@
+3D version=1 size=15 pos=6,5,4
+# 6-cell reusable glider eater in Bays 4555 (S4-5/B5), class B
+# id: bays4555_eater_6cell_b
+# 16 cells; open in Golly: run Scripts/Lua/3D.lua, then open this file (Ctrl-O / Shift-O)
+x=3 y=4 z=7 rule=3D4,5/5
+$bo$2$/bo$obo$bo$$/$bo$2$/2$2o$$/$bo$$2o$/$bo$$2o$/2$2o!

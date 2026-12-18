@@ -1,0 +1,9 @@
+3D version=1 size=45 pos=4,16,15
+# 6-ship synthesis of the 16-cell 180-degree reflector
+# id: synth_6glider_reflector_16cell
+# 80 cells; open in Golly: run Scripts/Lua/3D.lua, then open this file (Ctrl-O / Shift-O)
+x=37 y=13 z=14 rule=3D3,4,5,6/6,8,11,12
+10b4o$10b4o$11$/11b2o$11b2o$11$/13$/13$/7$19b2o$19b2o$4$/$34b2o$36bo$3
+6bo$34b2o$7bo$7b2o$7b2o11b2o$7bo12b2o$o$2o$2o$o$/$34b2o$36bo$36bo$34b2
+o$7bo$7b2o$7b2o11b2o$7bo12b2o$o$2o$2o$o$/7$19b2o$19b2o$4$/13$/13$/13$/
+15b2o$2$15b2o$9$/15b2o$15b2o$15b2o$15b2o$9$/$15b2o$15b2o$10!
