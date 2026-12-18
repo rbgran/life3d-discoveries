@@ -10,7 +10,7 @@ an exact unbounded sparse grid. The headline results are additionally machine-ch
 ([`lean4_proofs/`](lean4_proofs/)), and the minimality claim for the 16-cell reflector is backed by
 CaDiCaL LRAT unsatisfiability certificates ([`lean4_proofs/lrat/`](lean4_proofs/lrat/)).
 
-> Companion repository (2D Conway's Life `B3/S23` conjecture proofs): **[link to be added]**
+> Companion repository (2D Conway's Life `B3/S23` conjecture proofs): **[rbgran/life2d-conjectures](https://github.com/rbgran/life2d-conjectures)**
 
 ## Highlights in `S3–6/B6,8,11,12`
 
