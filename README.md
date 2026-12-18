@@ -49,6 +49,22 @@ No reusable reflector, splitter or gun was found in either Bays rule.
 a 2c/14 spaceship in `S3–5/B6,8`; an 8-cell c/5→c/6 reflector in `S3–6/B6,8`; a c/4 ship, a c/1 XOR
 replicator and a c/2 puffer in `S2,3,5/B4,10`. See [`patterns/`](patterns/).
 
+## Showcase videos
+
+All nine MP4 showcase clips live in [`media/`](media/) (each under 350 KB). Regenerate them with `python3 tools/render_media.py` (requires Pillow and ffmpeg).
+
+| # | Video | Rule | Description |
+|---:|---|---|---|
+| 1 | [`01_twin_barrel_gun_56_p33.mp4`](media/01_twin_barrel_gun_56_p33.mp4) | `S3–6/B6,8,11,12` | 56-cell twin-barrel 3D glider gun (period 33) |
+| 2 | [`02_single_barrel_gun_60_p33.mp4`](media/02_single_barrel_gun_60_p33.mp4) | `S3–6/B6,8,11,12` | 60-cell single-barrel 3D glider gun (period 33) |
+| 3 | [`03_reflector_180_16cell.mp4`](media/03_reflector_180_16cell.mp4) | `S3–6/B6,8,11,12` | 16-cell reusable 180° c/5 ship reflector |
+| 4 | [`04_eater_4cell_tetrahedron.mp4`](media/04_eater_4cell_tetrahedron.mp4) | `S3–6/B6,8,11,12` | 4-cell tetrahedral reusable c/5 eater |
+| 5 | [`05_sr_latch_gun_cavity_set.mp4`](media/05_sr_latch_gun_cavity_set.mp4) | `S3–6/B6,8,11,12` | Gun-cavity SR memory latch (SET ignition to P=33 gun) |
+| 6 | [`06_silent_shuttle_latch_p124.mp4`](media/06_silent_shuttle_latch_p124.mp4) | `S3–6/B6,8,11,12` | Silent shuttle SR memory latch (STATE 1, period 124) |
+| 7 | [`07_synth_6ships_to_reflector.mp4`](media/07_synth_6ships_to_reflector.mp4) | `S3–6/B6,8,11,12` | 6-ship glider synthesis of the 16-cell reflector |
+| 8 | [`08_oscillator_p46.mp4`](media/08_oscillator_p46.mp4) | `S3–5/B6,8,11,12` | 24-cell period-46 oscillator |
+| 9 | [`09_bays4555_eater_6cell.mp4`](media/09_bays4555_eater_6cell.mp4) | `S4–5/B5` (Bays 4555) | 6-cell reusable glider eater |
+
 ## Quickstart
 
 **Python verifier** (Python 3 standard library only, about 25 s):
@@ -81,8 +97,7 @@ python3 -m http.server 8000
 # open http://localhost:8000/viewer/
 ```
 
-**Showcase movies**: [`media/`](media/) contains nine MP4s (each under 1 MB). Regenerate with
-`python3 tools/render_media.py` (needs Pillow and ffmpeg).
+**Showcase movies**: See [Showcase videos](#showcase-videos) above (regenerate with `python3 tools/render_media.py`).
 
 ## Repository layout
 
