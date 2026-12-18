@@ -51,19 +51,19 @@ replicator and a c/2 puffer in `S2,3,5/B4,10`. See [`patterns/`](patterns/).
 
 ## Showcase videos
 
-All nine MP4 showcase clips live in [`media/`](media/) (each under 350 KB). Regenerate them with `python3 tools/render_media.py` (requires Pillow and ffmpeg).
+Animated previews play inline below; each clip also has a full 960×600 H.264 MP4 in [`media/`](media/). Regenerate the MP4s with `python3 tools/render_media.py` (requires Pillow and ffmpeg).
 
-| # | Video | Rule | Description |
-|---:|---|---|---|
-| 1 | [`01_twin_barrel_gun_56_p33.mp4`](media/01_twin_barrel_gun_56_p33.mp4) | `S3–6/B6,8,11,12` | 56-cell twin-barrel 3D glider gun (period 33) |
-| 2 | [`02_single_barrel_gun_60_p33.mp4`](media/02_single_barrel_gun_60_p33.mp4) | `S3–6/B6,8,11,12` | 60-cell single-barrel 3D glider gun (period 33) |
-| 3 | [`03_reflector_180_16cell.mp4`](media/03_reflector_180_16cell.mp4) | `S3–6/B6,8,11,12` | 16-cell reusable 180° c/5 ship reflector |
-| 4 | [`04_eater_4cell_tetrahedron.mp4`](media/04_eater_4cell_tetrahedron.mp4) | `S3–6/B6,8,11,12` | 4-cell tetrahedral reusable c/5 eater |
-| 5 | [`05_sr_latch_gun_cavity_set.mp4`](media/05_sr_latch_gun_cavity_set.mp4) | `S3–6/B6,8,11,12` | Gun-cavity SR memory latch (SET ignition to P=33 gun) |
-| 6 | [`06_silent_shuttle_latch_p124.mp4`](media/06_silent_shuttle_latch_p124.mp4) | `S3–6/B6,8,11,12` | Silent shuttle SR memory latch (STATE 1, period 124) |
-| 7 | [`07_synth_6ships_to_reflector.mp4`](media/07_synth_6ships_to_reflector.mp4) | `S3–6/B6,8,11,12` | 6-ship glider synthesis of the 16-cell reflector |
-| 8 | [`08_oscillator_p46.mp4`](media/08_oscillator_p46.mp4) | `S3–5/B6,8,11,12` | 24-cell period-46 oscillator |
-| 9 | [`09_bays4555_eater_6cell.mp4`](media/09_bays4555_eater_6cell.mp4) | `S4–5/B5` (Bays 4555) | 6-cell reusable glider eater |
+| Discovery | Preview | Full MP4 |
+|---|---|---|
+| **1. Twin-barrel 3D glider gun** (`S3–6/B6,8,11,12`, 56 cells, P=33) | ![Twin-barrel gun](media/01_twin_barrel_gun_56_p33.gif) | [Download MP4](media/01_twin_barrel_gun_56_p33.mp4?raw=true) |
+| **2. Single-barrel 3D glider gun** (`S3–6/B6,8,11,12`, 60 cells, P=33) | ![Single-barrel gun](media/02_single_barrel_gun_60_p33.gif) | [Download MP4](media/02_single_barrel_gun_60_p33.mp4?raw=true) |
+| **3. Reusable 180° reflector** (`S3–6/B6,8,11,12`, 16 cells, minimal per half) | ![180° reflector](media/03_reflector_180_16cell.gif) | [Download MP4](media/03_reflector_180_16cell.mp4?raw=true) |
+| **4. Reusable tetrahedral eater** (`S3–6/B6,8,11,12`, 4 cells) | ![4-cell eater](media/04_eater_4cell_tetrahedron.gif) | [Download MP4](media/04_eater_4cell_tetrahedron.mp4?raw=true) |
+| **5. Gun-cavity SR latch — SET** (`S3–6/B6,8,11,12`, ignites P=33 gun) | ![Gun-cavity SR latch](media/05_sr_latch_gun_cavity_set.gif) | [Download MP4](media/05_sr_latch_gun_cavity_set.mp4?raw=true) |
+| **6. Silent shuttle SR latch** (`S3–6/B6,8,11,12`, STATE 1, P=124) | ![Silent shuttle latch](media/06_silent_shuttle_latch_p124.gif) | [Download MP4](media/06_silent_shuttle_latch_p124.mp4?raw=true) |
+| **7. 6-ship reflector synthesis** (`S3–6/B6,8,11,12`, 80 cells → 16-cell reflector) | ![6-ship synthesis](media/07_synth_6ships_to_reflector.gif) | [Download MP4](media/07_synth_6ships_to_reflector.mp4?raw=true) |
+| **8. Period-46 oscillator** (`S3–5/B6,8,11,12`, 24 cells) | ![Period-46 oscillator](media/08_oscillator_p46.gif) | [Download MP4](media/08_oscillator_p46.mp4?raw=true) |
+| **9. Bays 4555 glider eater** (`S4–5/B5`, 6 cells) | ![Bays 4555 6-cell eater](media/09_bays4555_eater_6cell.gif) | [Download MP4](media/09_bays4555_eater_6cell.mp4?raw=true) |
 
 ## Quickstart
 
