@@ -103,7 +103,6 @@ python3 -m http.server 8000
 
 ```
 README.md               this file
-FORUM_POST_DRAFT.md     draft post for the ConwayLife.com forums (not posted)
 verify.py               zero-dependency exact sparse-grid verifier for patterns/ and circuits/
 verification_report.txt saved output of python3 verify.py
 patterns/               36 patterns, each as .json (machine-readable), .txt (coordinate list)
