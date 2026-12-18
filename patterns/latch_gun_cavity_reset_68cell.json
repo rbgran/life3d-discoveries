@@ -2,9 +2,6 @@
  "id": "latch_gun_cavity_reset_68cell",
  "name": "32-cell gun-cavity 3D SR memory latch, RESET extinguish (Architecture B)",
  "rule": "S3-6/B6,8,11,12",
- "also_works_in": [
-  "S3-6,10/B6,8,11,12"
- ],
  "neighborhood": "3D Moore, 26 neighbors, outer-totalistic",
  "period": null,
  "cell_count": 68,

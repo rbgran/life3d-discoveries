@@ -4,6 +4,7 @@ import Theorems.Synth
 import Theorems.Latch
 import Theorems.Circuits
 import Theorems.OtherRules
+import Theorems.ReflectorMinimality
 import Rules
 #print axioms half_adder_row00
 #print axioms half_adder_row01
@@ -43,12 +44,10 @@ import Rules
 #print axioms reset_cavity_is_cavity32
 #print axioms oscillator_24cell_p46_returns
 #print axioms oscillator_24cell_p46_minimal
-#print axioms bays4555_eater6a_still
-#print axioms bays4555_eater6a_eats
-#print axioms bays4555_eater6b_still
-#print axioms bays4555_eater6b_eats
 #print axioms bays5766_eater7_still
 #print axioms bays5766_eater7_eats
+#print axioms bays5766_eater7_far_approach_reaches_stored
+#print axioms bays5766_eater7_far_approach_eaten
 #print axioms eater_2glider_synth
 #print axioms reflector_6glider_synth
 #print axioms Life3D.fastStepR_same
@@ -57,3 +56,31 @@ import Rules
 #print axioms Life3D.sameB_of_fast
 #print axioms Life3D.sameB_of_fastR
 #print axioms Life3D.rule_window_invariance
+#print axioms haEaters_still
+#print axioms ha_out00_is_static_eaters
+#print axioms ha_out01_eq_ha_out10
+#print axioms ha_out01_sum_is_plus_x_ship
+#print axioms ha_out11_carry_is_minus_z_ship
+#print axioms half_adder_output_characterization
+#print axioms gun_56cell_two_periods
+#print axioms gun_56cell_three_periods
+#print axioms gun_60cell_two_periods
+#print axioms gun_60cell_three_periods
+#print axioms gun_older_outputs_are_c5_ships
+#print axioms synthA_is_plus_x_c5_ship
+#print axioms synthB_is_minus_x_c5_ship
+#print axioms synth_inputs_isolated
+#print axioms sixShip0_is_c5_ship
+#print axioms sixShip1_is_c5_ship
+#print axioms sixShip2_is_c5_ship
+#print axioms sixShip3_is_c5_ship
+#print axioms sixShip4_is_c5_ship
+#print axioms sixShip5_is_c5_ship
+#print axioms sixShip_inputs_are_c5_ships
+#print axioms sixShip_inputs_isolated
+#print axioms ReflectorMinimality.bot_half_core_still_life_ge_8
+#print axioms ReflectorMinimality.top_half_core_still_life_ge_8
+#print axioms ReflectorMinimality.both_halves_core_still_life_ge_16
+#print axioms ReflectorMinimality.bot_half_core_card_ge_8
+#print axioms ReflectorMinimality.top_half_core_card_ge_8
+#print axioms ReflectorMinimality.both_halves_core_card_ge_16

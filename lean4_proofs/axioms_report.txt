@@ -136,22 +136,6 @@
  Classical.choice,
  Quot.sound,
  oscillator_24cell_p46_minimal._native.native_decide.ax_1_1]
-'bays4555_eater6a_still' depends on axioms: [propext,
- Classical.choice,
- Quot.sound,
- bays4555_eater6a_still._native.native_decide.ax_1_1]
-'bays4555_eater6a_eats' depends on axioms: [propext,
- Classical.choice,
- Quot.sound,
- bays4555_eater6a_eats._native.native_decide.ax_1_1]
-'bays4555_eater6b_still' depends on axioms: [propext,
- Classical.choice,
- Quot.sound,
- bays4555_eater6b_still._native.native_decide.ax_1_1]
-'bays4555_eater6b_eats' depends on axioms: [propext,
- Classical.choice,
- Quot.sound,
- bays4555_eater6b_eats._native.native_decide.ax_1_1]
 'bays5766_eater7_still' depends on axioms: [propext,
  Classical.choice,
  Quot.sound,
@@ -160,6 +144,14 @@
  Classical.choice,
  Quot.sound,
  bays5766_eater7_eats._native.native_decide.ax_1_1]
+'bays5766_eater7_far_approach_reaches_stored' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ bays5766_eater7_far_approach_reaches_stored._native.native_decide.ax_1_1]
+'bays5766_eater7_far_approach_eaten' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ bays5766_eater7_far_approach_eaten._native.native_decide.ax_1_1]
 'eater_2glider_synth' depends on axioms: [propext,
  Classical.choice,
  Quot.sound,
@@ -174,3 +166,98 @@
 'Life3D.sameB_of_fast' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Life3D.sameB_of_fastR' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Life3D.rule_window_invariance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'haEaters_still' depends on axioms: [propext, Classical.choice, Quot.sound, haEaters_still._native.native_decide.ax_1_1]
+'ha_out00_is_static_eaters' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ ha_out00_is_static_eaters._native.native_decide.ax_1_1]
+'ha_out01_eq_ha_out10' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ ha_out01_eq_ha_out10._native.native_decide.ax_1_1]
+'ha_out01_sum_is_plus_x_ship' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ ha_out01_sum_is_plus_x_ship._native.native_decide.ax_1_1]
+'ha_out11_carry_is_minus_z_ship' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ ha_out11_carry_is_minus_z_ship._native.native_decide.ax_1_1]
+'half_adder_output_characterization' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ haEaters_still._native.native_decide.ax_1_1,
+ ha_out00_is_static_eaters._native.native_decide.ax_1_1,
+ ha_out01_eq_ha_out10._native.native_decide.ax_1_1]
+'gun_56cell_two_periods' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ gun_56cell_two_periods._native.native_decide.ax_1_1]
+'gun_56cell_three_periods' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ gun_56cell_three_periods._native.native_decide.ax_1_1]
+'gun_60cell_two_periods' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ gun_60cell_two_periods._native.native_decide.ax_1_1]
+'gun_60cell_three_periods' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ gun_60cell_three_periods._native.native_decide.ax_1_1]
+'gun_older_outputs_are_c5_ships' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ gun_older_outputs_are_c5_ships._native.native_decide.ax_1_1]
+'synthA_is_plus_x_c5_ship' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ synthA_is_plus_x_c5_ship._native.native_decide.ax_1_1]
+'synthB_is_minus_x_c5_ship' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ synthB_is_minus_x_c5_ship._native.native_decide.ax_1_1]
+'synth_inputs_isolated' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ synth_inputs_isolated._native.native_decide.ax_1_1]
+'sixShip0_is_c5_ship' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ sixShip0_is_c5_ship._native.native_decide.ax_1_1]
+'sixShip1_is_c5_ship' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ sixShip1_is_c5_ship._native.native_decide.ax_1_1]
+'sixShip2_is_c5_ship' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ sixShip2_is_c5_ship._native.native_decide.ax_1_1]
+'sixShip3_is_c5_ship' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ sixShip3_is_c5_ship._native.native_decide.ax_1_1]
+'sixShip4_is_c5_ship' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ sixShip4_is_c5_ship._native.native_decide.ax_1_1]
+'sixShip5_is_c5_ship' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ sixShip5_is_c5_ship._native.native_decide.ax_1_1]
+'sixShip_inputs_are_c5_ships' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ sixShip0_is_c5_ship._native.native_decide.ax_1_1,
+ sixShip1_is_c5_ship._native.native_decide.ax_1_1,
+ sixShip2_is_c5_ship._native.native_decide.ax_1_1,
+ sixShip3_is_c5_ship._native.native_decide.ax_1_1,
+ sixShip4_is_c5_ship._native.native_decide.ax_1_1,
+ sixShip5_is_c5_ship._native.native_decide.ax_1_1]
+'sixShip_inputs_isolated' depends on axioms: [sixShip_inputs_isolated._native.native_decide.ax_1_1]
+'ReflectorMinimality.bot_half_core_still_life_ge_8' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReflectorMinimality.top_half_core_still_life_ge_8' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReflectorMinimality.both_halves_core_still_life_ge_16' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReflectorMinimality.bot_half_core_card_ge_8' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReflectorMinimality.top_half_core_card_ge_8' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReflectorMinimality.both_halves_core_card_ge_16' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -48,3 +48,55 @@ theorem dlatch_d1_is_periodic_state1 :
   exact ⟨h.1, sameB_of_fast h.2⟩
 
 theorem dlatch_hold0 : sameB (step dl_static0) dl_static0 = true := sameB_step_of_fast (by native_decide)
+
+/-! ### Output characterization of the single-lane half-adder.
+
+The recorded outputs are not just opaque configurations: `ha_out00` is exactly the two static
+4-cell eaters, `ha_out01` and `ha_out10` are the *same* configuration (single-lane SUM: the two
+single-input rows emit on one common lane), and the SUM / CARRY outputs are genuine `c/5` ships. -/
+
+/-- The two static 4-cell output eaters of the half-adder (8 cells). -/
+def haEaters : Pattern := ha_eater_notQ ++ ha_eater_notP
+
+theorem haEaters_still : sameB (step haEaters) haEaters = true := sameB_step_of_fast (by native_decide)
+
+/-- `(A, B) = (0, 0)`: the output is purely the two static eaters (SUM = 0, CARRY = 0). -/
+theorem ha_out00_is_static_eaters : sameB ha_out00 haEaters = true := by
+  have h : sameB ha_out00 haEaters = true := by native_decide
+  exact h
+
+/-- Single-lane SUM: the `(0, 1)` and `(1, 0)` rows produce literally the same output. -/
+theorem ha_out01_eq_ha_out10 : sameB ha_out01 ha_out10 = true := by
+  have h : sameB ha_out01 ha_out10 = true := by native_decide
+  exact h
+
+/-- The SUM output (rows `01` and `10`) is the two static eaters plus one `+x` `c/5` ship. -/
+theorem ha_out01_sum_is_plus_x_ship :
+    sameB (ha_out01.filter fun c => c ∈ haEaters) haEaters = true ∧
+    sameB (steps 5 (ha_out01.filter fun c => c ∉ haEaters))
+      (translate (1, 0, 0) (ha_out01.filter fun c => c ∉ haEaters)) = true ∧
+    (ha_out01.filter fun c => c ∉ haEaters).length = 16 := by
+  have h : sameB (ha_out01.filter fun c => c ∈ haEaters) haEaters = true ∧
+    sameB (fastSteps 5 (ha_out01.filter fun c => c ∉ haEaters))
+      (translate (1, 0, 0) (ha_out01.filter fun c => c ∉ haEaters)) = true ∧
+    (ha_out01.filter fun c => c ∉ haEaters).length = 16 := by native_decide
+  exact ⟨h.1, sameB_of_fast h.2.1, h.2.2⟩
+
+/-- The CARRY output (row `11`) is the two static eaters plus one `-z` `c/5` ship, and no SUM ship. -/
+theorem ha_out11_carry_is_minus_z_ship :
+    sameB (ha_out11.filter fun c => c ∈ haEaters) haEaters = true ∧
+    sameB (steps 5 (ha_out11.filter fun c => c ∉ haEaters))
+      (translate (0, 0, -1) (ha_out11.filter fun c => c ∉ haEaters)) = true ∧
+    (ha_out11.filter fun c => c ∉ haEaters).length = 12 := by
+  have h : sameB (ha_out11.filter fun c => c ∈ haEaters) haEaters = true ∧
+    sameB (fastSteps 5 (ha_out11.filter fun c => c ∉ haEaters))
+      (translate (0, 0, -1) (ha_out11.filter fun c => c ∉ haEaters)) = true ∧
+    (ha_out11.filter fun c => c ∉ haEaters).length = 12 := by native_decide
+  exact ⟨h.1, sameB_of_fast h.2.1, h.2.2⟩
+
+/-- All output-characterization facts together. -/
+theorem half_adder_output_characterization :
+    sameB ha_out00 haEaters = true ∧
+    sameB (step haEaters) haEaters = true ∧
+    sameB ha_out01 ha_out10 = true :=
+  ⟨ha_out00_is_static_eaters, haEaters_still, ha_out01_eq_ha_out10⟩

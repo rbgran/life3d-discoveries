@@ -16,3 +16,6 @@ Thumbs.db
 
 # local scratch
 *.log.tmp
+
+# LRAT checker binary (built locally from tools/lrat-check.c)
+lean4_proofs/lrat/tools/lrat-check

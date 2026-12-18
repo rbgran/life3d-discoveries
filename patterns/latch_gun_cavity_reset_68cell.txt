@@ -1,7 +1,6 @@
 # 32-cell gun-cavity 3D SR memory latch, RESET extinguish (Architecture B)
 # id: latch_gun_cavity_reset_68cell
 # rule: S3-6/B6,8,11,12
-# also works in: S3-6,10/B6,8,11,12
 # object: 56 cells, bounding box 16 x 8 x 4
 # initial configuration below: 68 cells, bounding box 16 x 15 x 4
 # format: one live cell per line as 'x y z' (integers, normalized so min x = min y = min z = 0)

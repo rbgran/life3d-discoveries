@@ -206,7 +206,7 @@ print("dl hold0", run(stat4, 1, S, B) == stat4)
 
 # Bays eaters
 bays = json.load(open("(research workspace) holy_grail_bays_v2/results.json"))["eater_census"]
-for rule, key, Sx, Bx, idx in [("4555a", "Bays4555", {4,5}, {5}, 0), ("4555b", "Bays4555", {4,5}, {5}, 1), ("5766", "Bays5766", {5,6,7}, {6}, 0)]:
+for rule, key, Sx, Bx, idx in [("5766", "Bays5766", {5,6,7}, {6}, 0)]:
     e = bays[key]["eaters"][idx]
     cat = {tuple(c) for c in e["example_catalyst"]}; gl = {tuple(c) for c in e["example_glider"]}
     D(f"bays{rule}_eater", cat, f"Bays eater `{rule}` ({len(cat)} cells).")

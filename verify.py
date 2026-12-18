@@ -4,7 +4,7 @@
 Zero dependencies: Python 3 standard library only.
 
     python3 verify.py            # verify everything, print the PASS/FAIL table
-    python3 verify.py --bench    # also re-run the seeded random-soup stability benchmarks
+    python3 verify.py --bench    # also re-run the seeded random-soup benchmark (to t = 150..200)
 
 The engine stores live cells as a Python set of (x, y, z) integer tuples, so the grid is
 truly infinite (no bounding box, no wrap-around, no hash collisions).
@@ -285,10 +285,13 @@ def check_reflector(p):
             offs.append((min(q[1] for q in s) - min(q[1] for q in ship), min(q[2] for q in s) - min(q[2] for q in ship)))
         lane_ok = all(list(o) == list(v["lane_offset"]) for o in offs)
         lane_txt = f"; lane offsets (dy,dz) {sorted(set(offs))}"
-    ok = still and ship_cls[0] == "ship" and intact and len(comps) == shots and len(good) == shots and cur - cat == rem and lane_ok
+    far_ok, finfo = far_approach(cat, ship, rule)
+    ok = still and ship_cls[0] == "ship" and intact and len(comps) == shots and len(good) == shots and cur - cat == rem and lane_ok and far_ok
+    far_txt = (f"; far approach from {finfo['k']} periods upstream (Chebyshev distance {finfo['gap']}) reaches the stored t=0 state with zero premature interaction: {far_ok}"
+               if "error" not in finfo else "; far approach: incoming_ship is not a spaceship")
     return ok, (f"catalyst is a still life: {still}; {shots} consecutive shot(s) {gap} ticks apart -> "
                 f"{len(good)} returning c/{v['out_period']} ship(s) heading {axis_dir(v['out_velocity'])}, "
-                f"catalyst intact: {intact}, other components: {len(comps) - len(good)}{lane_txt}")
+                f"catalyst intact: {intact}, other components: {len(comps) - len(good)}{lane_txt}{far_txt}")
 
 
 def check_eater(p):
@@ -330,8 +333,12 @@ def check_eater(p):
         if cur == cat:
             rec_final = t
             break
-    ok = still and clean and all(r is not None for r in phase_ok) and rec_final is not None
-    return ok, (f"eater is a still life: {still}; single-shot recovery ticks by phase: {phase_ok}; "
+    far_ok = []
+    for ph in phases:
+        sft = {(x + 4, y, z) for x, y, z in ph}
+        far_ok.append(far_approach(cat, sft, rule)[0])
+    ok = still and clean and all(r is not None for r in phase_ok) and rec_final is not None and all(far_ok)
+    return ok, (f"eater is a still life: {still}; far approach (>= 5 periods upstream, empty space) reaches the stored position with zero premature interaction, by phase: {far_ok}; single-shot recovery ticks by phase: {phase_ok}; "
                 f"{v['shots']} consecutive shots every {v['shot_spacing']} ticks -> recovered exact eater "
                 f"{rec_final} ticks after the last period: {rec_final is not None}")
 
@@ -649,45 +656,124 @@ def check_synthesis(p):
                 f"identical to the 4-cell tetrahedron eater: {exact}; synthesized eater absorbs a c/5 test ship and recovers exactly: {ate}")
 
 
+def ship_motion(ship, rule, max_p=12):
+    """Fundamental period and displacement per period of a spaceship, or None."""
+    n0, o0 = normalize(ship)
+    cur = set(ship)
+    for t in range(1, max_p + 1):
+        cur = step(cur, rule)
+        if not cur:
+            return None
+        nt, ot = normalize(cur)
+        if nt == n0:
+            d = tuple(ot[i] - o0[i] for i in range(3))
+            return (t, d) if d != (0, 0, 0) else None
+    return None
+
+
+def chebyshev_gap(a, b):
+    """Minimum Chebyshev distance between a cell of a and a cell of b."""
+    return min(max(abs(x[i] - y[i]) for i in range(3)) for x in a for y in b)
+
+
+def back_off(ship, disp, k):
+    """Move `ship` k periods upstream (opposite to its displacement per period)."""
+    return {(x - k * disp[0], y - k * disp[1], z - k * disp[2]) for x, y, z in ship}
+
+
+def far_approach(cat, ship, rule, k_min=5, gap_min=5):
+    """Back `ship` off upstream by k >= k_min periods so that it starts in empty space at
+    Chebyshev distance >= gap_min from the catalyst, then fly it in for k * period ticks together
+    with the catalyst. Returns (ok, info). ok means: the free ship returns to the stored ship after
+    k * period ticks, the combined state equals catalyst + free ship at EVERY tick of the approach
+    (zero premature interaction), and the arrival state is exactly the stored t = 0 state."""
+    motion = ship_motion(ship, rule)
+    if motion is None:
+        return False, {"error": "incoming_ship is not a spaceship"}
+    P, disp = motion
+    k = k_min
+    while chebyshev_gap(cat, back_off(ship, disp, k)) < gap_min:
+        k += 1
+    far = back_off(ship, disp, k)
+    gap = chebyshev_gap(cat, far)
+    free = set(far)
+    free_hist = [set(free)]
+    for _ in range(k * P):
+        free = step(free, rule)
+        free_hist.append(set(free))
+    free_ok = free == set(ship)
+    cur = set(cat) | far
+    clean = cur == set(cat) | free_hist[0]
+    first_bad = None
+    for t in range(1, k * P + 1):
+        cur = step(cur, rule)
+        if cur != set(cat) | free_hist[t]:
+            clean = False
+            if first_bad is None:
+                first_bad = t - k * P  # tick relative to the stored t = 0
+    arrived = cur == set(cat) | set(ship)
+    info = {"period": P, "disp": disp, "k": k, "ticks": k * P, "gap": gap, "far": far,
+            "free_ok": free_ok, "clean": clean, "first_bad": first_bad, "arrived": arrived,
+            "state": cur}
+    return (free_ok and clean and arrived and k >= k_min and gap >= gap_min), info
+
+
 def check_bays_eater(p):
-    """Bays-rule eater: catalyst is a still life, and `shots` consecutive identical gliders
-    injected at the stored position `shot_spacing` ticks apart are all absorbed, leaving
-    exactly the catalyst."""
+    """Bays-rule eater, checked with a FAR APPROACH: the stored incoming glider is backed off
+    upstream by k >= 5 periods so that it starts in empty space (Chebyshev distance >= 5 from the
+    catalyst). It must fly in for k * period ticks with zero premature interaction and arrive at
+    exactly the stored t = 0 configuration; then it must be absorbed, leaving exactly the catalyst.
+    Multi-shot: `shots` consecutive gliders, each launched from the same far upstream position once
+    the catalyst has recovered, must all be absorbed (no teleporting into the stored pocket)."""
     v = p["verification"]
     rule = p["rule"]
     cat = {tuple(c) for c in v["parts"]["catalyst"]}
     gl = {tuple(c) for c in v["parts"]["incoming_ship"]}
     still = step(cat, rule) == cat
+    reach, info = far_approach(cat, gl, rule)
+    if "error" in info:
+        return False, info["error"]
     single = None
-    cur = cat | gl
-    for t in range(1, 120):
-        cur = step(cur, rule)
-        if cur == cat:
-            single = t
-            break
-    cur = set(cat)
-    clean = True
-    eaten = 0
-    for s in range(v["shots"]):
-        if cur != cat:
-            clean = False
-            break
-        cur |= gl
-        eaten += 1
-        if s < v["shots"] - 1:
-            for _ in range(v["shot_spacing"]):
-                cur = step(cur, rule)
-    fin = None
-    if clean:
+    if reach:
+        cur = set(info["state"])
         for t in range(1, 150):
             cur = step(cur, rule)
             if cur == cat:
-                fin = t
+                single = t
                 break
-    ok = still and single is not None and clean and fin is not None
-    return ok, (f"{len(cat)}-cell catalyst is a still life: {still}; single shot recovered at t={single}; "
-                f"{eaten} consecutive glider shots every {v['shot_spacing']} ticks -> exact catalyst "
-                f"{fin} ticks after the last shot: {fin is not None}")
+    # multi-shot far approach
+    cur = set(cat)
+    eaten = 0
+    multi_ok = reach
+    recs = []
+    if reach:
+        for s in range(v["shots"]):
+            if cur != cat:
+                multi_ok = False
+                break
+            ok_s, info_s = far_approach(cat, gl, rule)
+            if not ok_s or info_s["far"] != info["far"]:
+                multi_ok = False
+                break
+            cur = set(info_s["state"])
+            rec = None
+            for t in range(1, 150):
+                cur = step(cur, rule)
+                if cur == cat:
+                    rec = t
+                    break
+            if rec is None:
+                multi_ok = False
+                break
+            recs.append(rec)
+            eaten += 1
+    ok = still and reach and single is not None and multi_ok and eaten == v["shots"]
+    bad = "" if info["first_bad"] is None else f" (first premature interaction at t={info['first_bad']})"
+    return ok, (f"{len(cat)}-cell catalyst is a still life: {still}; far approach: glider backed off {info['k']} periods "
+                f"({info['ticks']} ticks) upstream to Chebyshev distance {info['gap']} >= 5, flies in and reaches the "
+                f"exact stored t=0 state with zero premature interaction: {reach}{bad}; absorbed, exact catalyst "
+                f"{single} ticks after arrival: {single is not None}; {eaten}/{v['shots']} consecutive far-approach shots "
+                f"absorbed, catalyst recovered exactly after each: {multi_ok and eaten == v['shots']}")
 
 
 def check_synthesis_reflector(p):
@@ -762,6 +848,21 @@ def consistency(p, json_path):
         errs.append("missing .txt")
     elif sorted(load_txt(txt)) != sorted(cells):
         errs.append(".txt differs from .json")
+    awi = p.get("also_works_in")
+    if os.path.exists(txt):
+        hdr = None
+        for line in open(txt):
+            if line.startswith("# also works in:"):
+                hdr = [t.strip() for t in line.split(":", 1)[1].split(",") if t.strip()]
+                break
+        # rules contain commas, so compare the joined strings instead
+        hdr_s = None
+        for line in open(txt):
+            if line.startswith("# also works in:"):
+                hdr_s = line.split(":", 1)[1].strip()
+                break
+        if hdr_s != (", ".join(awi) if awi else None):
+            errs.append(".txt 'also works in' header differs from .json also_works_in")
     parts = p.get("verification", {}).get("parts")
     if parts:
         allp = sorted(tuple(c) for v in parts.values() for c in v)
@@ -772,31 +873,110 @@ def consistency(p, json_path):
 
 # ----------------------------------------------------------------------------- soup benchmark
 
+SOUP_STOP = 12000  # stop tracking an individual soup once it exceeds this population (it has exploded)
+
+
+def _soup_worker(args):
+    """Simulate one seeded soup on the unbounded grid. Coordinates are encoded as single integers
+    for speed; the result is identical to repeated verify.step(). Returns {tick: population or None},
+    where None means the soup had already exceeded SOUP_STOP at an earlier tick (so it is exploded)."""
+    rule, init, checkpoints = args
+    S, B = parse_rule(rule)
+    O, M = 8192, 16384
+    offs = [a * M * M + b * M + c for a, b, c in NB]
+    cs = {(x + O) * M * M + (y + O) * M + (z + O) for x, y, z in init}
+    T = max(checkpoints)
+    out = {}
+    if 0 in checkpoints:
+        out[0] = len(cs)
+    for t in range(1, T + 1):
+        cnt = {}
+        get = cnt.get
+        for k in cs:
+            for d in offs:
+                q = k + d
+                cnt[q] = get(q, 0) + 1
+        cs = {q for q, n in cnt.items() if ((n in S) if q in cs else (n in B))}
+        if t in checkpoints:
+            out[t] = len(cs)
+        if len(cs) > SOUP_STOP:
+            for t2 in checkpoints:
+                if t2 > t:
+                    out[t2] = None
+            break
+    return out
+
+
+def soup_run(rule, n, box, dens, checkpoints, seed=20261218):
+    """Run n seeded random soups in a box^3 cube at the given density (parallel over soups)."""
+    rng = random.Random(seed)
+    jobs = []
+    for _ in range(n):
+        init = [(x, y, z) for x in range(box) for y in range(box) for z in range(box) if rng.random() < dens]
+        jobs.append((rule, init, list(checkpoints)))
+    results = None
+    try:
+        import multiprocessing
+        if multiprocessing.cpu_count() > 1:
+            with multiprocessing.get_context("fork").Pool(min(multiprocessing.cpu_count(), n)) as pool:
+                results = pool.map(_soup_worker, jobs, chunksize=1)
+    except Exception:
+        results = None
+    if results is None:
+        results = [_soup_worker(j) for j in jobs]
+    out = {}
+    for t in checkpoints:
+        pops = [r[t] for r in results]
+        died = sum(1 for q in pops if q == 0)
+        exploded = sum(1 for q in pops if q is None or q > 5000)
+        srt = sorted(pops, key=lambda q: float("inf") if q is None else q)
+        med, mx = srt[len(srt) // 2], srt[-1]
+        fmt = lambda q: f">{SOUP_STOP}" if q is None else str(q)
+        out[t] = (died, exploded, fmt(med), fmt(mx))
+    return out
+
+
 def soup_benchmark():
-    print("\nSeeded random-soup stability benchmark (unbounded grid)")
-    print(f"{'rule':18s} {'soups':>6s} {'box':>9s} {'density':>8s} {'ticks':>6s} {'died':>5s} {'exploded':>9s} {'median pop':>11s} {'max pop':>8s}")
+    print("\nSeeded random-soup benchmark (unbounded grid, seed 20261218, 30 soups per condition,")
+    print(f"run to the full tick limit; a soup is no longer tracked once it exceeds {SOUP_STOP} cells)")
+    print("NOTE: S3-6/B6,8,11,12 is explosive on dense random soups: past t ~ 60 the soups expand cubically")
+    print("(pop(t) ~ 0.005 t^3). It is tame only for sparse engineered glider collisions, where min(B) = 6")
+    print("prevents c/1 halo blow-ups. Carter Bays' rules S4-5/B5 and S5-7/B6 are genuinely non-explosive.")
+    hdr = (f"{'rule':18s} {'soups':>6s} {'box':>5s} {'density':>8s} {'ticks':>6s} {'died':>5s} "
+           f"{'exploded':>9s} {'median pop':>11s} {'max pop':>8s}")
+    print(hdr)
+    print("-" * len(hdr))
     rows = [
-        # (rule, soups, box, density, ticks, explode threshold)
-        ("S3-6/B6,8,11,12", 100, 6, 0.35, 60, 5000),
-        ("S3-6/B6,8,11,12", 40, 5, 0.30, 50, 5000),
-        ("S2,3,5/B4,10", 100, 6, 0.35, 60, 5000),
+        # (rule, soups, box, density, checkpoints)
+        ("S3-6/B6,8,11,12", 30, 6, 0.35, [0, 60, 120, 150]),
+        ("S3-6/B6,8,11,12", 30, 5, 0.30, [0, 50, 150]),
+        ("S3-6/B6,8,11,12", 30, 4, 0.25, [0, 200]),
+        ("S4-5/B5", 30, 6, 0.35, [0, 60, 200]),
+        ("S5-7/B6", 30, 6, 0.35, [0, 60, 200]),
+        ("S2,3,5/B4,10", 30, 6, 0.35, [0, 60]),
     ]
-    for rule, n, box, dens, ticks, thr in rows:
-        rng = random.Random(20261218)
-        pops, died, exploded = [], 0, 0
-        for _ in range(n):
-            s = {(x, y, z) for x in range(box) for y in range(box) for z in range(box) if rng.random() < dens}
-            for _ in range(ticks):
-                s = step(s, rule)
-                if len(s) > thr:
-                    break
-            pops.append(len(s))
-            died += (len(s) == 0)
-            exploded += (len(s) > thr)
-        pops.sort()
-        med = pops[len(pops) // 2]
-        print(f"{rule:18s} {n:6d} {f'{box}^3':>9s} {dens:8.0%} {ticks:6d} {died:5d} {exploded:9d} {med:11d} {pops[-1]:8d}")
-    print("exploded = population exceeded 5000 before the tick limit.")
+    summary = {}
+    for rule, n, box, dens, cps in rows:
+        res = soup_run(rule, n, box, dens, cps)
+        for t in cps:
+            died, exploded, med, mx = res[t]
+            print(f"{rule:18s} {n:6d} {f'{box}^3':>5s} {dens:8.0%} {t:6d} {died:5d} {exploded:9d} {med:>11s} {mx:>8s}")
+        summary[(rule, box)] = res
+    print(f"exploded = population above 5000 at that tick; >{SOUP_STOP} = the soup had already passed "
+          f"{SOUP_STOP} cells (and is still growing).")
+    # Honest assertions: the benchmark must report the cubic explosion of S3-6/B6,8,11,12 and the
+    # non-explosive behaviour of the Bays rules, otherwise it fails loudly.
+    ours = summary[("S3-6/B6,8,11,12", 6)]
+    checks = [
+        ("S3-6/B6,8,11,12 6^3@35% at t=60: 0 exploded (the old cut-off)", ours[60][1] == 0),
+        ("S3-6/B6,8,11,12 6^3@35% at t=150: all soups exploded", ours[150][1] == 30),
+        ("S4-5/B5 6^3@35% at t=200: 0 exploded", summary[("S4-5/B5", 6)][200][1] == 0),
+        ("S5-7/B6 6^3@35% at t=200: 0 exploded", summary[("S5-7/B6", 6)][200][1] == 0),
+    ]
+    ok = all(c for _, c in checks)
+    for name, c in checks:
+        print(f"  [{'ok' if c else 'MISMATCH'}] {name}")
+    return ok
 
 
 def main():
@@ -819,6 +999,23 @@ def main():
             detail += "; file errors: " + ", ".join(errs)
         results.append((p, ok, detail))
 
+    # strict verification of every top-level "also_works_in" entry: re-run the pattern's own check
+    # (same expected periods, displacements, directions, debris counts) under the alternative rule.
+    awi_results = []
+    for f in files:
+        p = json.load(open(f))
+        for r in p.get("also_works_in") or []:
+            q = json.loads(json.dumps(p))
+            q["rule"] = r
+            try:
+                parse_rule(r)
+                ok, detail = CHECKS[q["verification"]["type"]](q)
+            except Exception as e:
+                ok, detail = False, f"exception: {e!r}"
+            if r == p["rule"]:
+                detail = "(same rule as the primary entry) " + detail
+            awi_results.append((p["id"], r, ok, detail))
+
     w = max(len(p["id"]) for p, _, _ in results)
     print(f"{'pattern':{w}s}  {'rule':16s} {'cells':>5s}  {'result':6s}  details")
     print("-" * (w + 60))
@@ -827,18 +1024,27 @@ def main():
     n_ok = sum(1 for _, ok, _ in results if ok)
     print("-" * (w + 60))
     print(f"{n_ok}/{len(results)} PASS" + ("  - 100% PASS" if n_ok == len(results) else "  - FAILURES PRESENT"))
+    print("\nStrict 'also_works_in' verification (same check as the primary rule)")
+    wa = max([len(a) for a, _, _, _ in awi_results] + [10])
+    for pid, r, ok, detail in awi_results:
+        print(f"{pid:{wa}s}  {r:18s} {'PASS' if ok else 'FAIL':6s}  {detail}")
+    na_ok = sum(1 for _, _, ok, _ in awi_results if ok)
+    print(f"{na_ok}/{len(awi_results)} also_works_in entries PASS" + ("  - 100% PASS" if na_ok == len(awi_results) else "  - FAILURES PRESENT"))
+    awi_ok = na_ok == len(awi_results)
     # Multi-stage 3D circuits (half-adder, D-latch, NAND cascades)
     circ = os.path.join(HERE, "circuits", "verify_circuits.py")
     circ_ok = True
     if os.path.exists(circ):
         import subprocess
         print("\nMulti-stage 3D circuits (circuits/verify_circuits.py)")
+        sys.stdout.flush()
         rc = subprocess.run([sys.executable, circ], cwd=os.path.join(HERE, "circuits")).returncode
         circ_ok = rc == 0
         print("circuits:", "PASS" if circ_ok else "FAIL")
+    bench_ok = True
     if "--bench" in sys.argv:
-        soup_benchmark()
-    return 0 if (n_ok == len(results) and circ_ok) else 1
+        bench_ok = soup_benchmark()
+    return 0 if (n_ok == len(results) and circ_ok and awi_ok and bench_ok) else 1
 
 
 if __name__ == "__main__":

@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
 """Render the showcase movies in media/ from patterns/ (Python 3 + Pillow + ffmpeg).
 
+Each movie also gets an animated GIF preview (<id>.gif) next to its MP4.
+
 Each frame is an orthographic 3D view of the exact sparse-grid simulation; cells are
 coloured by height (z). Usage:  python3 tools/render_media.py [movie_id ...]
 """
@@ -25,12 +27,12 @@ MOVIES = [
     ("06_silent_shuttle_latch_p124", "latch_shuttle_hold1_44cell", 248, 1, "Silent shuttle latch, STATE 1 (P=124)"),
     ("07_synth_6ships_to_reflector", "synth_6glider_reflector_16cell", 160, 1, "Six c/5 ships synthesize the 16-cell reflector"),
     ("08_oscillator_p46", "oscillator_p46_S3-5_B6-8-11-12", 138, 1, "24-cell P=46 oscillator in S3-5/B6,8,11,12"),
-    ("09_bays4555_eater_6cell", "bays4555_eater_6cell_a", 72, 1, "Bays 4555: 6-cell reusable glider eater"),
+    ("09_bays5766_eater_7cell", "bays5766_eater_7cell", 72, 1, "Bays 5766: 7-cell reusable glider eater (far approach)"),
 ]
 
 AZ, EL = math.radians(35), math.radians(28)
 
-FRAMING_MARGIN = {"04_eater_4cell_tetrahedron": 4, "09_bays4555_eater_6cell": 4,
+FRAMING_MARGIN = {"04_eater_4cell_tetrahedron": 4, "09_bays5766_eater_7cell": 3,
                   "08_oscillator_p46": 3, "06_silent_shuttle_latch_p124": 5}
 
 def proj(x, y, z):
@@ -54,9 +56,27 @@ def cube(draw, cx, cy, s, col):
     draw.polygon(right, fill=shade(col, 0.8))
     draw.polygon(top, fill=shade(col, 1.1))
 
-def simulate(pid, ticks, stride):
+# Movies that start from a far approach: the stored incoming glider is backed off this many
+# periods upstream into empty space, so the clip shows the glider flying in from a distance.
+FAR_APPROACH = {"09_bays5766_eater_7cell": 5}
+
+
+def far_start(p, k):
+    """Catalyst plus the stored incoming glider backed off k periods upstream."""
+    v = p["verification"]
+    cat = {tuple(c) for c in v["parts"]["catalyst"]}
+    gl = {tuple(c) for c in v["parts"]["incoming_ship"]}
+    motion = V.ship_motion(gl, p["rule"])
+    assert motion is not None
+    _, disp = motion
+    return cat | V.back_off(gl, disp, k)
+
+
+def simulate(pid, ticks, stride, mid=None):
     p = json.load(open(os.path.join(ROOT, "patterns", pid + ".json")))
     cur = {tuple(c) for c in p["cells"]}
+    if mid in FAR_APPROACH:
+        cur = far_start(p, FAR_APPROACH[mid])
     frames = [(0, set(cur))]
     for t in range(1, ticks + 1):
         cur = V.step(cur, p["rule"])
@@ -65,7 +85,7 @@ def simulate(pid, ticks, stride):
     return p, frames
 
 def render(mid, pid, ticks, stride, title):
-    p, frames = simulate(pid, ticks, stride)
+    p, frames = simulate(pid, ticks, stride, mid)
     # Camera framing: fit the initial pattern plus a margin, so emitted ships may leave the frame
     # but the object of interest stays large.
     init = frames[0][1]
@@ -105,6 +125,16 @@ def render(mid, pid, ticks, stride, title):
     ff.wait()
     return out, os.path.getsize(out), len(frames)
 
+def make_gif(mid, width=480):
+    """Animated GIF preview (used for the inline README previews) from the MP4."""
+    src = os.path.join(ROOT, "media", mid + ".mp4")
+    dst = os.path.join(ROOT, "media", mid + ".gif")
+    vf = (f"fps=15,scale={width}:-1:flags=lanczos,split[a][b];[a]palettegen=max_colors=128[p];"
+          "[b][p]paletteuse=dither=bayer:bayer_scale=4")
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", src, "-filter_complex", vf, "-loop", "0", dst], check=True)
+    return dst, os.path.getsize(dst)
+
+
 if __name__ == "__main__":
     want = set(sys.argv[1:])
     os.makedirs(os.path.join(ROOT, "media"), exist_ok=True)
@@ -113,3 +143,5 @@ if __name__ == "__main__":
             continue
         out, size, n = render(*m)
         print(f"{os.path.relpath(out, ROOT)}  {size/1e6:.2f} MB  {n} frames", flush=True)
+        g, gsize = make_gif(m[0])
+        print(f"{os.path.relpath(g, ROOT)}  {gsize/1e6:.2f} MB", flush=True)

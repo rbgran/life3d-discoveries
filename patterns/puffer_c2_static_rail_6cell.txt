@@ -1,7 +1,7 @@
 # 6-cell minimal seed of the c/2 static-rail puffer
 # id: puffer_c2_static_rail_6cell
 # rule: S2,3,5/B4,10
-# also works in: S2,3,5/B4, S2,3,5/B4,9, S2,3,5/B4,10,11, S2,3/B4, S2,3/B4,10
+# also works in: S2,3,5/B4,10,11
 # cells: 6
 # bounding box: 2 x 3 x 3
 # period: 2

@@ -16,7 +16,7 @@
   3,
   3
  ],
- "description": "Minimal seed that grows into a c/2 puffer moving in -x and laying a stationary rail behind it; population grows by 2 per period of 2. Also works in S2,3,5/B4, S2,3,5/B4,9, S2,3,5/B4,10,11, S2,3/B4 and S2,3/B4,10.",
+ "description": "Minimal seed that grows into a c/2 puffer moving in -x and laying a stationary rail behind it; population grows by 2 per period of 2. Also works in S2,3,5/B4,10,11 (same -x direction). In S2,3,5/B4, S2,3,5/B4,9 and S2,3/B4 the seed still forms a c/2 static-rail puffer, but moving in +x instead of -x; in S2,3/B4,10 it dies out completely.",
  "kind": "puffer",
  "source": "holy_grail_puffer_rake/results.json : verified_discoveries[2]",
  "cells": [
@@ -52,11 +52,7 @@
   ]
  ],
  "also_works_in": [
-  "S2,3,5/B4",
-  "S2,3,5/B4,9",
-  "S2,3,5/B4,10,11",
-  "S2,3/B4",
-  "S2,3/B4,10"
+  "S2,3,5/B4,10,11"
  ],
  "verification": {
   "type": "puffer",

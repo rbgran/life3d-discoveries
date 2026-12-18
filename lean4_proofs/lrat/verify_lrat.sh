@@ -1,11 +1,24 @@
 #!/usr/bin/env bash
 # Regenerate the CNFs, check them against the saved ones, and verify both LRAT certificates
 # with the standard lrat-check and with the independent Python checker.
+#
+# tools/lrat-check is NOT committed (it is built locally from tools/lrat-check.c), so this script
+# works on Linux and macOS alike: it (re)compiles the checker whenever the binary is missing or
+# cannot be executed on the current platform (e.g. a stale binary for another OS/architecture).
 set -u
 cd "$(dirname "$0")"
 C="${CADICAL:-$HOME/.elan/toolchains/leanprover--lean4---v4.37.1/bin/cadical}"
+CC="${CC:-cc}"
 fail=0
-[ -x tools/lrat-check ] || gcc -O2 -o tools/lrat-check tools/lrat-check.c
+if [ -e tools/lrat-check ] && tools/lrat-check >/dev/null 2>&1; then
+  echo "using existing tools/lrat-check"
+else
+  rm -f tools/lrat-check
+  echo "compiling tools/lrat-check.c with $CC"
+  if ! "$CC" -O2 -o tools/lrat-check tools/lrat-check.c; then
+    echo "could not compile tools/lrat-check.c (need a C compiler, e.g. cc/gcc/clang)"; exit 1
+  fi
+fi
 if python3 -c "import pysat" 2>/dev/null; then REGEN=1; else REGEN=0; echo "python-sat not installed: skipping CNF regeneration (saved CNFs are checked as-is)"; fi
 for h in bot top; do
   if [ $REGEN -eq 1 ]; then
@@ -30,5 +43,9 @@ for h in bot top; do
     echo "[$h] pop<=8 tightness check skipped (needs python-sat and CaDiCaL)"
   fi
 done
-sha256sum reflector_*_pad2_le7.cnf reflector_*_pad2_le7.lrat
+if command -v sha256sum >/dev/null 2>&1; then
+  sha256sum reflector_*_pad2_le7.cnf reflector_*_pad2_le7.lrat
+else
+  shasum -a 256 reflector_*_pad2_le7.cnf reflector_*_pad2_le7.lrat
+fi
 exit $fail
