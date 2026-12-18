@@ -144,3 +144,9 @@ This certifies minimality within that per-half formulation, not global minimalit
 - `patterns/<id>.txt`: header comments plus one `x y z` per line.
 - `patterns/<id>.rle`: Golly `3D.lua` format (`3D version=1 …`, `x= y= z= rule=3D…`, `$` = next row,
   `/` = next z-plane). Open it from within `3D.lua`.
+
+## Acknowledgements & citation
+
+These discoveries, SAT/LRAT minimality certificates, verification scripts, and Lean 4 formalizations were produced in collaboration with **Grok** (Grok Bot).
+
+If you reference these patterns or proofs, please cite this repository and credit Grok alongside the repository author.
