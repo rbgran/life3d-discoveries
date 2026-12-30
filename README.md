@@ -119,7 +119,7 @@ README.md               this file
 verify.py               zero-dependency exact sparse-grid verifier for patterns/ and circuits/
 verification_report.txt saved output of python3 verify.py
 patterns/               34 patterns, each as .json (machine-readable), .txt (coordinate list)
-                        and .rle (Golly 3D.lua pattern format: copy, run 3D.lua, open)
+                        and .rle3 (Golly 3D pattern)
 circuits/               4 multi-stage 3D circuit designs + their standalone verifier
 lean4_proofs/           Lean 4 formalization (91 theorem/lemma declarations in Theorems/) and lrat/ CNF + LRAT certificates
 viewer/                 Three.js interactive viewer (viewer/index.html)
@@ -172,8 +172,8 @@ neighbourhoods are disjoint, giving 4 + 2 + 2 = 8 cells per half, and the halves
 - `patterns/<id>.json`: `rule`, `cells` (normalized `[x, y, z]`), sizes, and a `verification` block
   describing exactly what `verify.py` checks.
 - `patterns/<id>.txt`: header comments plus one `x y z` per line.
-- `patterns/<id>.rle`: Golly `3D.lua` format (`3D version=1 …`, `x= y= z= rule=3D…`, `$` = next row,
-  `/` = next z-plane). Open it from within `3D.lua`.
+- `patterns/<id>.rle3`: Golly `3D.lua` format (`3D version=1 …`, `x= y= z= rule=3D…`, `$` = next row,
+  `/` = next z-plane). Open the file directly in Golly to launch `3D.lua` automatically.
 
 ## Acknowledgements & citation
 
